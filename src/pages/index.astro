@@ -3,23 +3,23 @@
  * Home Page
  *
  * Case-study-first portfolio homepage that immediately showcases outcomes
- * rather than generic taglines. Features a hero section with featured project snapshots,
+ * rather than generic taglines. Features a hero section with featured artefact snapshots,
  * testimonials, and clear calls-to-action.
  *
  * Design Philosophy:
  * - Lead with tangible results and case studies
  * - Document decision-making process transparently
- * - Demonstrate value through real project outcomes
+ * - Demonstrate value through real artefact outcomes
  * - Provide multiple entry points
  *
  * Sections:
- * 1. Hero - Value statement with featured case study snapshots
+ * 1. Hero - Value statement with featured artefact snapshots
  * 2. Introduction - Brief personal introduction
  * 3. Thinking - Problems and topics of interest
  * 4. CTA - Call-to-action for work opportunities
  *
  * Features:
- * - Featured projects showcase (top 2-3)
+ * - Featured artefacts showcase (top 2-3)
  * - Structured data for SEO (WebSite and Person)
  * - Responsive grid layout
  * - Multiple CTAs for different user intents
@@ -35,24 +35,24 @@ import StructuredData from "../components/StructuredData.astro";
 import { siteConfig } from "../config";
 
 /**
- * Queries and filters featured projects for hero section
+ * Queries and filters featured artefacts for hero section
  *
- * Retrieves all projects, filters for featured ones, sorts by custom order
+ * Retrieves all artefacts, filters for featured ones, sorts by custom order
  * (if specified), and limits to top 2 for the hero snapshots.
  */
-// const allProjects = await getCollection("projects");
-// const featuredProjects = allProjects
-//   .filter((project) => project.data.featured === true)
+// const allArtefacts = await getCollection("artefacts");
+// const featuredArtefacts = allArtefacts
+//   .filter((artefact) => artefact.data.featured === true)
 //   .sort((a, b) => (a.data.order || 999) - (b.data.order || 999))
 //   .slice(0, 2);
 
 /**
  * Case snapshots for hero display
  *
- * Takes up to 3 featured projects to showcase in the hero section,
+ * Takes up to 3 featured artefacts to showcase in the hero section,
  * providing immediate evidence.
  */
-// const caseSnapshots = featuredProjects.slice(0, 3);
+// const caseSnapshots = featuredArtefacts.slice(0, 3);
 ---
 
 <BaseLayout>
@@ -79,7 +79,7 @@ import { siteConfig } from "../config";
             {siteConfig.author.name} · {siteConfig.author.title}
           </p>
           <div class="hero-cta">
-            <a href="/projects" class="btn-primary"
+            <a href="/artefacts" class="btn-primary"
               >Discover the Gesslar Extended Universe</a
             >
           </div>

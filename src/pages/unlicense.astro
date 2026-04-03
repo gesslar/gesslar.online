@@ -1,0 +1,161 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SEO from "../components/SEO.astro";
+import { pagesConfig } from "../pages.config";
+---
+
+<BaseLayout>
+  <SEO
+    slot="head"
+    title={pagesConfig.unlicense.title}
+    description={pagesConfig.unlicense.description}
+    type="website"
+  />
+  <div class="unlicense-page">
+    <section class="content">
+      <h1>{pagesConfig.unlicense.heading}</h1>
+      <p>
+        {pagesConfig.unlicense.intro}
+      </p>
+    </section>
+
+    <section class="license">
+      <table class="license-compare">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>MIT</th>
+            <th>Unlicense</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>License text required in distributions</td>
+            <td class="bad">Yes</td>
+            <td class="good">No</td>
+          </tr>
+          <tr>
+            <td>Copyright notice required</td>
+            <td class="bad">Yes</td>
+            <td class="good">No</td>
+          </tr>
+          <tr>
+            <td>Attribution required</td>
+            <td class="bad">Yes</td>
+            <td class="good">No</td>
+          </tr>
+          <tr>
+            <td>Can be used in proprietary software</td>
+            <td class="good">Yes</td>
+            <td class="good">Yes</td>
+          </tr>
+          <tr>
+            <td>Can be sublicensed</td>
+            <td class="good">Yes</td>
+            <td class="good">Yes</td>
+          </tr>
+          <tr>
+            <td>Minimum required boilerplate</td>
+            <td class="bad">LICENSE file + source headers</td>
+            <td class="good">Nothing</td>
+          </tr>
+          <tr>
+            <td>Legal robustness across jurisdictions</td>
+            <td class="good">Strong</td>
+            <td class="meh">Varies (fallback clause helps)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <style>
+    .unlicense-page {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 8rem;
+
+      .heading {
+        margin-bottom: 3rem;
+
+        h1 {
+          font-size: 1.125rem;
+          font-weight: 500;
+          color: var(--color-text-muted);
+          margin-bottom: 1.5rem;
+          letter-spacing: 0.01em;
+        }
+      }
+
+      .content {
+        font-size: 1rem;
+        color: var(--color-text-muted);
+        line-height: 1.6;
+
+        h1 {
+          font-size: 1.125rem;
+          font-weight: 500;
+          color: var(--color-text-muted);
+          margin-bottom: 1.5rem;
+          letter-spacing: 0.01em;
+        }
+
+        h2 {
+          font-size: 1rem;
+          font-weight: 300;
+          color: var(--color-text-muted);
+          margin-bottom: 1rem;
+          letter-spacing: 0.01em;
+        }
+
+        p {
+          .aside {
+            display: block;
+            color: var(--color-text-muted);
+            font-weight: 200;
+            padding: 0.5em 1em;
+            border-radius: 1em;
+            margin: 1rem 1rem;
+            background-color: #ffffff03;
+          }
+        }
+      }
+
+      .license table.license-compare {
+        tbody {
+          td {
+            &.good {
+              color: var(--color-success);
+            }
+
+            &.bad {
+              color: var(--color-error);
+            }
+
+            &.meh {
+              color: var(--color-warning);
+            }
+          }
+        }
+      }
+
+      .separator {
+        color: var(--color-text-muted);
+        user-select: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .why-page {
+        padding: 4rem 1rem 6rem;
+
+        .heading {
+          margin-bottom: 4rem;
+
+          h1 {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  </style>
+</BaseLayout>

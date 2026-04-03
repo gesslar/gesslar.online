@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SEO from "../components/SEO.astro";
+import { pagesConfig } from "../pages.config";
+---
+
+<BaseLayout>
+  <SEO
+    slot="head"
+    title={pagesConfig.why.title}
+    description={pagesConfig.why.description}
+    type="website"
+  />
+
+  <main class="why-page">
+    <section class="content">
+      <h1>{pagesConfig.why.heading}</h1>
+    </section>
+    <section class="content">
+      <p>
+        This was becoming a super long page describing my personality and
+        everything. But it was extremely performative. It took stances that,
+        although very real, were taking on a voice felt more persona than
+        personal.
+      </p>
+      <p>
+        So, listen. The fact of the matter is that I like to make things. And if
+        when making things I encounter stupid, I try to make it less stupid. Do
+        I succeed? Probably not wholly. But it's fun. And emerging from the
+        other side, I usually feel confident in having solved something.
+      </p>
+      <p>
+        I've been described as a rage-driven developer. But I think that's a
+        trait shared among most developers. It's the probably the foremost
+        reason things exist.
+      </p>
+      <p>
+        I do spend a lot of time having conversations with robots. So, I've
+        asked the two I engage the most with to provide me with their estimation
+        of my voice
+      </p>
+      <p class="aside">
+        I need a brief description of my voice. a small paragraph please that
+        would suffice for a bullet point. maybe 2-sentences.
+      </p>
+      <h2>ChatGPT</h2>
+      <blockquote>
+        Your voice is sharp, self-aware, and unapologetically opinionated,
+        balancing technical precision with a kind of deliberate irreverence. It
+        leans on contrast—serious insight delivered with humor, friction, and a
+        bit of theatrical flair—to keep ideas engaging and unmistakably yours.
+      </blockquote>
+      <h2>Claude</h2>
+      <blockquote>
+        Sharp, dry wit with a goth-girl-loves-bubblegum duality — equal parts
+        snarky smart-ass and warmly nerdy. Writes with the cadence of someone
+        who's genuinely funny without trying to be, fluent in wordplay, arcane
+        vocabulary, and 90s nostalgia, and never sanitizes an opinion.
+      </blockquote>
+      <p>
+        That seems... accurate. And not in a way that tries to frame me as
+        heroic or chivalrous or anything, but more, it acknowledges that I have
+        a specific linguistic tendency to just say what I'm thinking.
+      </p>
+      <p>This is mirrored in my use of language:</p>
+      <blockquote>
+        X is stupid.<br />
+        Why the fuck do we do it like that?<br />
+        jfc, no.<br />
+      </blockquote>
+      <p>
+        These are all <em>opinions</em>. And never, <em>ever</em> should they be interpreted
+        as an indictment of anything (with the possible exception of the flat property
+        soup of VS Code themes, because that is genuinely and empirically bad &#x2122;).
+      </p>
+      <h2>TL;DR</h2>
+      <p>
+        Things are stupid. I try to make them less stupid. I probably re-invent
+        stupid. But it's all about the gremlins we met along the way.
+      </p>
+      <h2>Posty McPostface</h2>
+      <p>
+        If you, like me, believe that putting a TL&semi;DR <em>after</em> the copy
+        is a special kind of evil, then you are correct.
+      </p>
+    </section>
+  </main>
+  <style>
+    .why-page {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 8rem;
+
+      .heading {
+        margin-bottom: 3rem;
+
+        h1 {
+          font-size: 1.125rem;
+          font-weight: 500;
+          color: var(--color-text-muted);
+          margin-bottom: 1.5rem;
+          letter-spacing: 0.01em;
+        }
+      }
+
+      .content {
+        font-size: 1rem;
+        color: var(--color-text-muted);
+        line-height: 1.6;
+
+        h1 {
+          font-size: 1.125rem;
+          font-weight: 500;
+          color: var(--color-text-muted);
+          margin-bottom: 1.5rem;
+          letter-spacing: 0.01em;
+        }
+
+        h2 {
+          font-size: 1rem;
+          font-weight: 300;
+          color: var(--color-text-muted);
+          margin-bottom: 1rem;
+          letter-spacing: 0.01em;
+        }
+
+        p {
+          &.aside {
+            display: block;
+            color: var(--color-text-muted);
+            font-weight: 300;
+            padding: 0.5em 1em;
+            border-radius: 1em;
+            margin: 1rem 1rem;
+            background-color: #ffffff03;
+          }
+        }
+      }
+
+      .separator {
+        color: var(--color-text-muted);
+        user-select: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .why-page {
+        padding: 4rem 1rem 6rem;
+
+        .heading {
+          margin-bottom: 4rem;
+
+          h1 {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  </style>
+</BaseLayout>

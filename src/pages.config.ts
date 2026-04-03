@@ -15,8 +15,8 @@
  * <BaseLayout>
  *   <SEO
  *     slot="head"
- *     title={pagesConfig.projects.title}
- *     description={pagesConfig.projects.description}
+ *     title={pagesConfig.artefacts.title}
+ *     description={pagesConfig.artefacts.description}
  *   />
  *   <!-- Page content -->
  * </BaseLayout>
@@ -46,7 +46,7 @@ interface PageMeta {
  * Pages configuration object
  *
  * Contains metadata for all static pages. Dynamic pages (like individual
- * project or article pages) generate their own metadata from content.
+ * artefact or article pages) generate their own metadata from content.
  */
 export const pagesConfig = {
   /**
@@ -59,13 +59,13 @@ export const pagesConfig = {
   },
 
   /**
-   * Projects listing page (/projects)
+   * Artefacts listing page (/artefacts)
    */
-  projects: {
-    title: 'Projects - Case Studies',
-    description: 'Detailed case studies showcasing problem-solving approach, technical decisions, and measurable impact across various engineering projects.',
-    heading: 'Projects',
-    intro: 'Case studies that demonstrate how I approach complex problems, make technical decisions, and deliver measurable impact. Each project tells the story of the challenges, the decisions made, and the outcomes achieved.',
+  artefacts: {
+    title: 'Artefacts - Case Studies',
+    description: 'Detailed case studies showcasing problem-solving approach, technical decisions, and measurable impact across various engineering artefacts.',
+    heading: 'Artefacts',
+    intro: 'Case studies that demonstrate how I approach complex problems, make technical decisions, and deliver measurable impact. Each artefact tells the story of the challenges, the decisions made, and the outcomes achieved.',
   },
 
   /**
@@ -89,22 +89,23 @@ export const pagesConfig = {
   },
 
   /**
-   * Contact page (/contact)
+   * Why page (/why)
    */
-  contact: {
-    title: 'Contact - Get in Touch',
-    description: 'Get in touch to discuss opportunities, collaborations, or technical challenges.',
-    heading: 'Let\'s Talk',
+  unlicense: {
+    title: "Unlicense",
+    description: "What is the Unlicense and why do I use it nearly exclusively?",
+    heading: "Unlicense",
+    intro: "This is going to be a bit ranty..."
   },
 
   /**
-   * Me page (/me)
+   * Why page (/why)
    */
-  me: {
-    title: "Me",
-    description: "Stuff about me",
+  why: {
+    title: "Why",
+    description: "Why do I do the things that I do?",
     heading: "idk what you want from me, but here's what I got"
-  }
+  },
 } as const;
 
 /**
