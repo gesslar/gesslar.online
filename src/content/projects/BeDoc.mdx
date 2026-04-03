@@ -1,0 +1,34 @@
+---
+title: BeDoc
+year: 2024
+urls: [
+  [Documentation, https://bedoc.gesslar.io/, github],
+  [GitHub, https://github.com/gesslar/bedoc, open-book]
+]
+shortDescription: >
+  Pluggable documentation engine for any language and format.
+description: >
+  Led the migration from a legacy API gateway to a modern, high-performance
+  solution that serves as the single entry point for all client requests.
+problem: >
+  Our homegrown API gateway was becoming a bottleneck. It added 200-300ms of
+  latency to every request, had limited observability, and required custom code
+  for every new feature.
+techStack:
+  - "Kong"
+  - "Lua"
+  - "PostgreSQL"
+  - "Prometheus"
+  - "Grafana"
+  - "Kubernetes"
+featured: false
+order: 3
+relatedProjects:
+  - "authentication-platform"
+---
+
+## Migration Strategy
+
+The phased rollout was critical to success. We started with low-traffic internal services to validate the approach, then gradually moved to higher-traffic customer-facing services.
+
+Each service migration followed a checklist: update routing rules, enable traffic splitting at 1%, monitor for 24 hours, increase to 10%, 50%, then 100%. This gave us confidence at each step.
