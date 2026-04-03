@@ -1,0 +1,211 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SEO from "../components/SEO.astro";
+import { pagesConfig } from "../pages.config";
+---
+
+<BaseLayout>
+  <SEO
+    slot="head"
+    title={pagesConfig.me.title}
+    description={pagesConfig.me.description}
+    type="website"
+  />
+
+  <main class="me-page">
+    <section class="content">
+      <h1>{pagesConfig.me.heading}</h1>
+    </section>
+    <section class="content">
+      <p>
+        Ok, so, I have some thoughts. Like anybody's, mine are usually best kept
+        in the head. However, there are a few that have promised to behave in
+        some modest facsimile of safe-ish, and those which I have unilaterally
+        decided to be capable of meeting the social covenant of normalcy, will
+        be permitted to be expressed here. Or at the very least the ones that
+        made the effort to put on pants. (trousers if you're overseas... or,
+        maybe still just pants.)
+      </p>
+
+      <h2>
+        The internet, and tech in general, has become really quite full of
+        itself, hasn't it?
+      </h2>
+
+      <p>
+        The wild days of the internet have been dead for approximately two
+        decades now. There are isolated pockets of it that remain. But really,
+        since the death of GeoCities, the vanishing of Zombo.com, and the
+        sanitisation of Tumblr, it really feels like we moved from fun to dreary
+        way too fast. The internet hasn't recovered and I haven't seen anything
+        prophesying a return to it. Rather, everything seems to be leaning
+        forward, vying to be the first to arrive at a destination that nobody
+        has even decided the shape of.
+      </p>
+
+      <p>
+        It's a corporate palace of microfees; a less than subtle, and not
+        entirely gradual erosion of anonymity; software development ecosystem of
+        rarely novel, but all-the-same, repackaged and hilariously licensed like
+        the &quot;author&quot; really did something. Stephen, you took two
+        GitHub actions and put them in a re-usable workflow. Congratulations,
+        pioneer. Protect that shit!
+      </p>
+
+      <h2>Fun is still there to be had, though!</h2>
+
+      <p>I still have my fun.</p>
+      <p>
+        What does fun look like to me? Well, it looks like getting dirty in some
+        random piece of some random software stack because it pissed me off;
+        staying up until 3am when I have to work the next day, but I am
+        (probably) unintentionally ignoring that fact because I am stuck on the
+        stupidest problem ever, because I embarked on a mission to &quot;fix the
+        internet&quot; and as its champion, I will not be defeated by some
+        arcane and arbitrary, fuckstick constraint and am now
+        save-look-save-look-save-look-save-look-save-look-(checks a watch i'm
+        definitely not wearing because i hate watches)-save-looking like a
+        maniac to see that I've definitely not figured it out.
+
+        <span class="aside">
+          That thing about repeatedly doing things and expecting different
+          results defining insanity has never met a stubborn and increasingly
+          infuriated
+          <a
+            href="https://kanew.au/plotter-or-pantser/"
+            title="I don't mean like pulling down my or your pants. Prevert."
+          >
+            pantser</a
+          > developer.
+        </span>
+      </p>
+
+      <p>
+        All that I am trying to express is that there a whole bunch of stupid on
+        the internet. And I'm probably the only one who has noticed. And as its
+        guardian, it is my responsibility to make tiny, sharp adjustments to
+        correct it. I'm not asking for praise, or even acknowledgment. I am
+        already fully aware of the heroic job I'm performing.
+      </p>
+
+      <h2>World-builders are puny gods</h2>
+      <p>
+        This is going to look a lot like hubris and that is because that is
+        exactly what it is. But, if you'll indulge me even a fraction of what I
+        say that I deserve, it should justify itself.
+      </p>
+
+      <p>
+        If you landed on this page, it's for one of a few reasons that come to
+        mind.
+      </p>
+
+      <ol type="1">
+        <li>I asked you here.</li>
+        <li>
+          You thought it was funny that the section titles atop the site read
+          "Home Projects Writing Uses Me" and that was nonsensical enough to
+          merit a click. Which is frankly a self report because that's not even
+          a sentence and you're just weird.
+        </li>
+        <li>
+          You know me and wanted to see how I view me, which is patently stupid
+          reasoning. You already know how I view me. Because I tell you.
+        </li>
+        <li>You're a robot. <em>beep beep, little buddy</em></li>
+        <li>
+          You were maybe a little overwhelmed at the absurd number of things to
+          leaf through from the projects page. And I get it. You needed break.
+          You probably clicked on &quot;Projects&quot; thinking,
+          <ol type="a">
+            <li>
+              if you don't already know me that this is going to be a list of
+              maybe 3-7 things from a React developer
+            </li>
+            <li>
+              if you do already know me that this is going to be a brief catalog
+              of the things that I've told you about
+            </li>
+          </ol>
+          and yet, it's not React, because React is stupid, and it's not the curated
+          cross-section that I have fed to my friends because they already think I'm
+          a wacko who can't keep his fingers off of anything (and are now justified
+          in that idea).
+        </li>
+      </ol>
+
+      <style>
+        .me-page {
+          max-width: 700px;
+          margin: 0 auto;
+          padding: 3rem 1.5rem 8rem;
+
+          .heading {
+            margin-bottom: 3rem;
+
+            h1 {
+              font-size: 1.125rem;
+              font-weight: 500;
+              color: var(--color-text-muted);
+              margin-bottom: 1.5rem;
+              letter-spacing: 0.01em;
+            }
+          }
+
+          .content {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+
+            h1 {
+              font-size: 1.125rem;
+              font-weight: 500;
+              color: var(--color-text-muted);
+              margin-bottom: 1.5rem;
+              letter-spacing: 0.01em;
+            }
+
+            h2 {
+              font-size: 1rem;
+              font-weight: 300;
+              color: var(--color-text-muted);
+              margin-bottom: 1rem;
+              letter-spacing: 0.01em;
+            }
+
+            p {
+              .aside {
+                display: block;
+                color: var(--color-text-muted);
+                font-weight: 200;
+                padding: 0.5em 1em;
+                border-radius: 1em;
+                margin: 1rem 1rem;
+                background-color: #ffffff03;
+              }
+            }
+          }
+
+          .separator {
+            color: var(--color-text-muted);
+            user-select: none;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .me-page {
+            padding: 4rem 1rem 6rem;
+
+            .heading {
+              margin-bottom: 4rem;
+
+              h1 {
+                font-size: 1rem;
+              }
+            }
+          }
+        }
+      </style>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,306 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SEO from "../../components/SEO.astro";
+import StructuredData from "../../components/StructuredData.astro";
+import ScrollToTop from "../../components/ScrollToTop.astro";
+import BackLink from "../../components/BackLink.astro";
+import { Icon } from "@astrojs/starlight/components";
+import { getCollection, getEntry, render } from "astro:content";
+import {
+  calculateReadingTime,
+  formatReadingTime,
+} from "../../utils/readingTime";
+
+/**
+ * Generates static paths for all project entries
+ *
+ * Queries the projects content collection and creates a route for each entry
+ * using the entry ID as the slug parameter.
+ *
+ * @returns Array of path objects with params
+ */
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+  }));
+}
+
+const { slug } = Astro.params;
+
+/**
+ * Retrieves the specific project entry by slug
+ *
+ * Redirects to 404 if the project is not found.
+ */
+const project = await getEntry("projects", slug!);
+
+if (!project) {
+  return Astro.redirect("/404");
+}
+
+// Render the content (v6-compatible method)
+const { Content } = await render(project);
+
+const {
+  title,
+  year,
+  urls,
+  shortDescription,
+  description,
+  problem,
+  techStack,
+  status,
+} = project.data;
+
+// Status display configuration
+const statusConfig = {
+  completed: { label: "Completed", class: "status--completed" },
+  ongoing: { label: "Ongoing", class: "status--ongoing" },
+  archived: { label: "Archived", class: "status--archived" },
+};
+const statusInfo = statusConfig[status || "completed"];
+
+/**
+ * Calculates reading time from all case study content
+ *
+ * Combines all text sections including description, problem, and optional
+ * markdown body to estimate total reading time.
+ */
+const allText = [description, problem, project.body || ""].join(" ");
+const readingTime = formatReadingTime(calculateReadingTime(allText));
+---
+
+<BaseLayout>
+  <SEO
+    slot="head"
+    title={`${title} - Case Study`}
+    description={shortDescription}
+    type="article"
+  />
+
+  <StructuredData
+    type="Project"
+    data={{
+      title,
+      shortDescription,
+      problem,
+      techStack,
+      year,
+    }}
+  />
+
+  <main class="case-study">
+    <!-- Case Study Header -->
+    <header class="case-study-header">
+      <div class="header-badges">
+        {
+          status && status !== "completed" && (
+            <span class:list={["status-badge", statusInfo.class]}>
+              {statusInfo.label}
+            </span>
+          )
+        }
+      </div>
+      <h1>{title}</h1>
+      <div class="case-study-meta">
+        <span class="meta-item">{year}</span>
+        <span class="meta-separator">·</span>
+        <span class="meta-item">{readingTime}</span>
+      </div>
+      <p class="outcome-summary">{shortDescription}</p>
+      <div class="project-urls">
+        <ul>
+          {
+            urls?.map((url) => (
+              <li>
+                <Icon name={url[2]} /> {url[0]} <a href={url[1]}>{url[1]}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </header>
+
+    <!-- Description Section -->
+    <section class="case-study-section">
+      <h2>Description</h2>
+      <p>{description}</p>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="case-study-section">
+      <h2>Problem</h2>
+      <p>{problem}</p>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="case-study-section">
+      <h2>Tech Stack</h2>
+      <ul class="tech-stack-list">
+        {techStack.map((tech) => <li>{tech}</li>)}
+      </ul>
+    </section>
+
+    <!-- Result/Impact Section -->
+    <section class="case-study-section">
+      <h2>Result</h2>
+    </section>
+
+    <!-- Additional MDX Content (if any) -->
+    {
+      Content && (
+        <section class="case-study-content">
+          <Content />
+        </section>
+      )
+    }
+
+    <BackLink href="/projects" text="All projects" />
+  </main>
+
+  <ScrollToTop />
+
+  <style>
+    .case-study {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .case-study-header {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-badges {
+      margin-bottom: 0.75rem;
+    }
+
+    .header-badges:empty {
+      display: none;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.625rem;
+      border-radius: 4px;
+    }
+
+    .status--ongoing {
+      background: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+    }
+
+    .status--archived {
+      background: rgba(115, 115, 115, 0.15);
+      color: var(--color-text-muted);
+    }
+
+    .case-study-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    ul {
+      list-style-type: none; /* Removes numbers/bullets */
+      margin: 0; /* Removes outer margin */
+      padding: 0; /* Removes inner indentation */
+    }
+
+    .case-study-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9375rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-separator {
+      opacity: 0.5;
+    }
+
+    .outcome-summary {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+    }
+
+    .case-study-section {
+      margin-bottom: 3rem;
+    }
+
+    .case-study-section h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .case-study-section p {
+      font-size: 1.125rem;
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+    }
+
+    .tech-stack-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tech-stack-list li {
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--color-text-secondary);
+    }
+
+    .tech-stack-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+    }
+
+    .case-study-content {
+      margin-top: 3rem;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      .case-study {
+        padding: 1.5rem 1rem;
+      }
+
+      .case-study-header h1 {
+        font-size: 2rem;
+      }
+
+      .outcome-summary {
+        font-size: 1.125rem;
+      }
+
+      .case-study-section h2 {
+        font-size: 1.5rem;
+      }
+
+      .case-study-section p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</BaseLayout>
