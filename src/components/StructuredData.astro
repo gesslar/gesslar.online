@@ -3,7 +3,7 @@
  * StructuredData Component
  *
  * Generates JSON-LD structured data for enhanced search engine understanding.
- * Supports WebSite, Project, Article, Person, and BreadcrumbList schema types.
+ * Supports WebSite, Artefact, Article, Person, and BreadcrumbList schema types.
  * Uses centralized configuration from src/config.ts
  *
  * @param type - Schema.org type
@@ -12,7 +12,7 @@
 import { siteConfig } from "../config";
 
 interface Props {
-  type: "WebSite" | "Project" | "Article" | "Person" | "BreadcrumbList";
+  type: "WebSite" | "Artefact" | "Article" | "Person" | "BreadcrumbList";
   data?: Record<string, any>;
 }
 
@@ -57,18 +57,18 @@ function generateStructuredData(type: string, data: Record<string, any>) {
         },
       };
 
-    case "Project":
+    case "Artefact":
       return {
         "@context": baseContext,
         "@type": "CreativeWork",
         name: data.title,
-        description: data.description || data.shortDescription,
+        description: data.description,
         author: {
           "@type": "Person",
           name: data.authorName || siteConfig.author.name,
         },
         dateCreated: data.year ? `${data.year}-01-01` : undefined,
-        keywords: data.techStack?.join(", "),
+        keywords: data.tools?.join(", "),
         about: data.problem,
       };
 

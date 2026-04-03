@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SEO from "../../components/SEO.astro";
+import ArtefactCard from "../../components/ArtefactCard.astro";
+import PageStats from "../../components/PageStats.astro";
+import { getCollection } from "astro:content";
+import { pagesConfig } from "../../pages.config";
+
+/**
+ * Queries all artefacts from the content collection
+ */
+const allArtefacts = await getCollection("artefacts");
+
+/**
+ * Sorts artefacts with intelligent prioritization
+ *
+ * Sorting logic:
+ * 1. If both artefacts have an 'order' field, sort by order (ascending)
+ * 2. Artefacts with 'order' field are prioritized over those without
+ * 3. Artefacts without 'order' are sorted by year (descending - newest first)
+ *
+ * This allows manual curation of featured artefacts while maintaining
+ * chronological order for others.
+ */
+const sortedArtefacts = allArtefacts.sort((a, b) => {
+  // If both have order field, sort by order
+  if (a.data.order !== undefined && b.data.order !== undefined) {
+    return a.data.order - b.data.order;
+  }
+  // If only one has order, prioritize it
+  if (a.data.order !== undefined) return -1;
+  if (b.data.order !== undefined) return 1;
+  // Otherwise sort by year (descending), then alphabetically by title
+  if (b.data.year !== a.data.year) return b.data.year - a.data.year;
+  return a.data.title.localeCompare(b.data.title);
+});
+
+/**
+ * Total count of artefacts for statistics display
+ */
+const totalArtefacts = sortedArtefacts.length;
+
+/**
+ * Count of featured artefacts for statistics display
+ */
+const featuredCount = sortedArtefacts.filter((p) => p.data.featured).length;
+---
+
+<BaseLayout>
+  <SEO
+    slot="head"
+    title={pagesConfig.artefacts.title}
+    description={pagesConfig.artefacts.description}
+    type="website"
+  />
+
+  <main class="page-container">
+    <header class="page-header">
+      <h1 class="page-title">{pagesConfig.artefacts.heading}</h1>
+      <p class="page-intro">
+        {pagesConfig.artefacts.intro}
+      </p>
+      <PageStats
+        text={`${totalArtefacts} artefacts · ${featuredCount} featured`}
+      />
+    </header>
+
+    {
+      sortedArtefacts.length > 0 ? (
+        <div class="card-list">
+          {sortedArtefacts.map((artefact) => (
+            <ArtefactCard
+              title={artefact.data.title}
+              slug={artefact.id}
+              description={artefact.data.description}
+              frustration={artefact.data.frustration}
+              year={artefact.data.year}
+              tools={artefact.data.tools}
+              domains={artefact.data.domains}
+              featured={artefact.data.featured}
+              status={artefact.data.status}
+              relatedArtefacts={artefact.data.relatedArtefacts}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state">No artefacts available yet.</p>
+      )
+    }
+  </main>
+</BaseLayout>

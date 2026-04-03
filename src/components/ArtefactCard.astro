@@ -1,0 +1,214 @@
+---
+/**
+ * ArtefactCard Component
+ *
+ * Displays an artefact or case study entry in a card format with year, outcome summary,
+ * and technology stack. Extends BaseCard component with artefact-specific features including
+ * an optional featured badge, status indicator, and automatic tech stack truncation.
+ *
+ * @component
+ *
+ * @example
+ * ```astro
+ * <ArtefactCard
+ *   title="E-commerce Platform Redesign"
+ *   slug="ecommerce-redesign"
+ *   description="Increased conversion rate by 45% and reduced cart abandonment"
+ *   year={2024}
+ *   tools={['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Stripe']}
+ *   featured={true}
+ *   status="completed"
+ * />
+ * ```
+ */
+
+import BaseCard from "./BaseCard.astro";
+import ForwardLink from "./ForwardLink.astro";
+import Gauge from "./Gauge.astro";
+
+interface Props {
+  /** Artefact title (displayed as card heading) */
+  title: string;
+
+  /** URL slug for the artefact (used to generate /artefacts/{slug} link) */
+  slug: string;
+
+  /** Brief summary of artefact outcomes */
+  description: string;
+
+  /** Year the artefact was completed */
+  year: number;
+
+  /** Optional array of tools/technologies used (displays max 4, shows "+N" for remaining) */
+  tools?: string[];
+
+  /** Optional array of domain areas */
+  domains?: string[];
+
+  /** Frustration level (0-100) */
+  frustration?: number;
+
+  /** Whether to display the featured badge (default: false) */
+  featured?: boolean;
+
+  /** Artefact status (default: 'completed') */
+  status?: "completed" | "ongoing" | "archived";
+
+  /** Related artefact slugs */
+  relatedArtefacts?: string[];
+}
+
+const {
+  title,
+  slug,
+  description,
+  year,
+  tools = [],
+  domains = [],
+  frustration,
+  featured = false,
+  status = "completed",
+  relatedArtefacts = [],
+} = Astro.props;
+
+// Show max 4 tech tags to keep card clean and consistent
+const displayTech = tools.slice(0, 4);
+const hasMoreTech = tools.length > 4;
+
+// Status display configuration
+const statusConfig = {
+  completed: { label: "Completed", class: "status--completed" },
+  ongoing: { label: "Ongoing", class: "status--ongoing" },
+  archived: { label: "Archived", class: "status--archived" },
+};
+const statusInfo = statusConfig[status];
+---
+
+<BaseCard href={`/artefacts/${slug}`} class="artefact-card">
+  <div slot="badge" class="card-badges">
+    {
+      featured && (
+        <span class="featured-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          Featured
+        </span>
+      )
+    }
+    {
+      status !== "completed" && (
+        <span class:list={["status-badge", statusInfo.class]}>
+          {statusInfo.label}
+        </span>
+      )
+    }
+  </div>
+
+  <span slot="title" class="title-row">
+    {title}
+    <span class="year">{year}</span>
+    {frustration != null && <Gauge value={frustration} invert />}
+  </span>
+  <Fragment slot="description">{description}</Fragment>
+
+  {
+    (displayTech.length > 0 ||
+      domains.length > 0 ||
+      relatedArtefacts.length > 0) && (
+      <div slot="tags" class="tags-list">
+        {domains.map((domain) => (
+          <span class="tag tag--domain">{domain}</span>
+        ))}
+        {displayTech.map((tech) => (
+          <span class="tag">{tech}</span>
+        ))}
+        {hasMoreTech && <span class="tag-more">+{tools.length - 4}</span>}
+        {relatedArtefacts.map((slug) => (
+          <span class="tag tag--related">{slug}</span>
+        ))}
+      </div>
+    )
+  }
+
+  <ForwardLink text="Why does this exist?" />
+</BaseCard>
+
+<style>
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-badges:empty {
+    display: none;
+  }
+
+  .featured-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+  }
+
+  .featured-badge svg {
+    flex-shrink: 0;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .status--ongoing {
+    background: var(--color-success-muted);
+    color: var(--color-success);
+  }
+
+  .status--archived {
+    background: rgba(115, 115, 115, 0.15);
+    color: var(--color-text-muted);
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .year {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+
+  .tag--related {
+    background: var(--color-related-muted);
+    border-color: var(--color-related-border);
+    color: var(--color-related);
+  }
+
+  .tag--domain {
+    background: var(--color-domain-muted);
+    border-color: var(--color-domain-border);
+    color: var(--color-domain);
+  }
+
+  .tag-more {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    color: var(--color-text-muted);
+  }
+</style>

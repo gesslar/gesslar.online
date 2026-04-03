@@ -23,6 +23,8 @@ import { defineConfig, envField } from 'astro/config';
 import { loadEnv } from 'vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import starlight from '@astrojs/starlight';
+import icon from 'astro-icon';
 
 /**
  * Load environment variables from .env file
@@ -55,6 +57,8 @@ export default defineConfig({
    * - Sitemap: Automatically generates sitemap.xml for search engines
    */
   integrations: [
+    starlight({ title: 'gesslar.online', disable404Route: true }),
+    icon(),
     mdx(),
     sitemap(),
   ],

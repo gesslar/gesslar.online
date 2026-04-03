@@ -125,10 +125,11 @@ export const siteConfig = {
    * Add or remove items to customize navigation.
    */
   nav: [
-    { label: 'Projects', href: '/projects' },
-    { label: 'Writing', href: '/writing' },
-    { label: 'Uses', href: '/uses' },
-    { label: 'Me', href: '/me' },
+    { label: 'Artefacts', href: '/artefacts' },
+    // { label: 'Writing', href: '/writing' },
+    // { label: 'Uses', href: '/uses' },
+    { label: 'Unlicense', href: '/unlicense' },
+    { label: 'Why', href: '/why' },
     // { label: 'Contact', href: '/contact' },
   ],
 } as const;
