@@ -15,6 +15,9 @@
     "type": "git",
     "url": "https://github.com/erlandv/case.git"
   },
+  "engines": {
+    "node": ">=24.11.0"
+  },
   "homepage": "https://case.erland.me",
   "scripts": {
     "dev": "astro dev",
