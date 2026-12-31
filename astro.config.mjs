@@ -25,6 +25,9 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import icon from 'astro-icon';
+import elixirHeex from '@shikijs/langs/elixir-heex';
+import lpcGrammar, { lpcdocGrammar } from '@gesslar/lpc-language-tmgrammar-hl';
+import lpmlGrammar from '@gesslar/lpml-language-tmgrammar-hl';
 import { createReadStream, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,6 +39,28 @@ import { fileURLToPath } from 'node:url';
  * Falls back to 'production' if NODE_ENV is not set.
  */
 const { SITE_URL } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
+
+/**
+ * Extra languages for code blocks
+ *
+ * Expressive Code (through Starlight) highlights the fenced code blocks, and
+ * these are the grammars Shiki's bundle does not hand it.
+ *
+ * - markdown: lpcdoc includes rules from the Markdown grammar
+ * - elixir-heex: Markdown embeds Elixir, whose grammar asks for elixir-heex.
+ *   Shiki ships that grammar outside its bundled list, so every `markdown`
+ *   block warned that it could not be found.
+ * - LPC, with lpcdoc for Markdown inside its doc comments
+ * - LPML: the grammar's name is "LPML", so the alias is what lets a block
+ *   say `lpml`
+ */
+const codeLangs = [
+  'markdown',
+  ...elixirHeex,
+  lpcGrammar,
+  lpcdocGrammar,
+  { ...lpmlGrammar, aliases: ['lpml'] },
+];
 
 /**
  * Where a build leaves the search index
@@ -127,7 +152,11 @@ export default defineConfig({
    * - Sitemap: Automatically generates sitemap.xml for search engines
    */
   integrations: [
-    starlight({ title: 'gesslar.online', disable404Route: true }),
+    starlight({
+      title: 'gesslar.online',
+      disable404Route: true,
+      expressiveCode: { shiki: { langs: codeLangs } },
+    }),
     icon(),
     mdx(),
     sitemap(),
