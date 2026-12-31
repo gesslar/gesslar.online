@@ -4,31 +4,39 @@ year: 2024
 urls:
   - href: https://github.com/gesslar/Explorer
     icon: github
+
+description: >
+  Developer's automapping tool for Mudlet.
+
 problem: >
   So, I had made a mapper for Oxidus, and in Oxidus I had made several virtual
   areas that were procedurally generated. And I needed a way to generate maps
   because, frankly, I had zero intention of manually crawling a 3D DFS maze
   consisting of 10,000 rooms.
-description: >
-  Developer's automapping tool for Mudlet.
+
 outcome: >
   A Mudlet package that just walks through everything for you. Point it at a
   virtual area and it'll crawl the whole thing, tracking rooms via GMCP events
   and building out the map as it goes. Configurable shuffle and zoom, and it
   hooks into Mudlet's event system so it knows when to move and when to stop.
   10,000 rooms? Go make coffee.
+
 frustration: 15
 satisfaction: 90
+
 domains:
   - Automation
   - DX
   - GMCP
   - Mudlet
   - MUD
+
 tools:
   - Lua
   - Mudlet
+
 relatedArtefacts:
   - Carto
+
 featured: false
 ---
