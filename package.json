@@ -26,6 +26,7 @@
     "@astrojs/starlight": "^0.43.4",
     "@gesslar/lpc-language-tmgrammar-hl": "^1.2.1",
     "@gesslar/lpml-language-tmgrammar-hl": "^1.0.3",
+    "@gesslar/starlight-class-browser": "^1.0.1",
     "@iconify-json/codicon": "^1.2.80",
     "@iconify-json/simple-icons": "^1.2.108",
     "@shikijs/langs": "^4.8.3",

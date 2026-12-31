@@ -227,6 +227,20 @@ pre code {
   padding: 0;
 }
 
+/*
+ * Class Browser (@gesslar/starlight-class-browser)
+ *
+ * Its layout tokens default to Starlight's palette, which this site's own
+ * layout does not load, so they point at the site's colours here. The doubled
+ * class outweighs the component's own dark theme rule.
+ */
+:root[data-theme] .cb-browser.cb-browser {
+  --cb-border: var(--color-border);
+  --cb-header-bg: var(--color-bg-elevated);
+  --cb-method-bg: var(--color-bg-secondary);
+  --cb-font-mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, 'Courier New', monospace;
+}
+
 /* Utility Classes */
 .container {
   max-width: var(--max-width-content);
