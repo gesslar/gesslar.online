@@ -2,19 +2,27 @@
 title: mdv
 year: 2025
 urls:
+  - href: https://m-d-v.app/
+    icon: home
   - href: https://github.com/gesslar/mdv
     icon: github
 problem: ""
 description: >
-  Tauri-based markdown viewer application.
+  The undisputed (because nobody asked) offline Markdown reader for lots of
+  people.
 outcome: >
-  A desktop application built with Tauri and vanilla HTML/CSS/JavaScript for
-  viewing markdown files. The project includes support for highlighted code
-  blocks and DOM purification for security, with build capabilities for RPM
-  packages on Linux, linting with ESLint, and a development build system
-  using pnpm.
+  A fast, minimal desktop Markdown viewer built with Qt 6 and C++, for
+  Windows, Linux and macOS. md4c renders CommonMark and GitHub-flavoured
+  Markdown, and KSyntaxHighlighting colours fenced code blocks from the active
+  theme. It stays offline: local images show, remote ones are never fetched.
+  Documents open in tabs and splits, reload by themselves when the file
+  changes on disk, and come with an outline panel, find, front matter shown as
+  a properties panel, and swappable content themes you can author yourself.
 frustration: 0
 satisfaction: 0
-tools: []
+tools:
+  - C++
+  - Qt 6
+  - CMake
 featured: false
 ---
