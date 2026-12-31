@@ -1,34 +1,64 @@
 ---
 interface Props {
+  /** How far the bar is filled */
   value: number;
   max?: number;
   invert?: boolean;
+
+  /** A second value on the same scale, drawn as a tick across the bar */
+  marker?: number;
+
+  /** Tooltip text (default: "value/max") */
+  title?: string;
 }
 
-const { value, max = 100, invert = false } = Astro.props;
-const percent = Math.min(100, Math.max(0, (value / max) * 100));
+const { value, max = 100, invert = false, marker, title } = Astro.props;
+const toPercent = (n: number) => Math.min(100, Math.max(0, (n / max) * 100));
+const percent = toPercent(value);
 // HSL hue: 120 = green, 60 = yellow, 0 = red
 const hue = invert ? 120 - (percent * 1.2) : percent * 1.2;
 ---
 
-<div class="gauge" title={`${value}/${max}`}>
-  <div class="gauge-fill" style={`width: ${percent}%; background: hsl(${hue}, 70%, 45%)`}></div>
+<div class="gauge" title={title ?? `${value}/${max}`}>
+  <div class="gauge-track">
+    <div class="gauge-fill" style={`width: ${percent}%; background: hsl(${hue}, 70%, 45%)`}></div>
+  </div>
+  {marker != null && <div class="gauge-marker" style={`left: ${toPercent(marker)}%`}></div>}
 </div>
 
 <style>
   .gauge {
+    position: relative;
     flex: 1;
+    /* Narrower than this it stops reading as a gauge, so a row that wraps
+       gives it a line of its own instead. */
+    min-width: 4rem;
+    max-width: 8rem;
+  }
+
+  .gauge-track {
     height: 0.5rem;
     background: var(--color-bg-secondary);
     border: 1px solid var(--color-border);
     border-radius: 4px;
     overflow: hidden;
-    max-width: 8rem;
   }
 
   .gauge-fill {
     height: 100%;
     border-radius: 3px;
     transition: width 0.3s ease;
+  }
+
+  /* Stands taller than the bar so it shows at either end and over the fill. */
+  .gauge-marker {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--color-text);
+    box-shadow: 0 0 0 1px var(--color-bg-secondary);
+    transform: translateX(-50%);
   }
 </style>

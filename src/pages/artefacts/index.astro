@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SEO from "../../components/SEO.astro";
 import ArtefactCard from "../../components/ArtefactCard.astro";
 import PageStats from "../../components/PageStats.astro";
+import YearRail from "../../components/YearRail.astro";
 import { getCollection } from "astro:content";
 import { pagesConfig } from "../../pages.config";
 
@@ -12,28 +13,30 @@ import { pagesConfig } from "../../pages.config";
 const allArtefacts = await getCollection("artefacts");
 
 /**
- * Sorts artefacts with intelligent prioritization
+ * Sorts artefacts newest year first
  *
- * Sorting logic:
- * 1. If both artefacts have an 'order' field, sort by order (ascending)
- * 2. Artefacts with 'order' field are prioritized over those without
- * 3. Artefacts without 'order' are sorted by year (descending - newest first)
- *
- * This allows manual curation of featured artefacts while maintaining
- * chronological order for others.
+ * Within a year, artefacts with an 'order' field come first, by order
+ * (ascending), and the rest follow alphabetically by title.
  */
 const sortedArtefacts = allArtefacts.sort((a, b) => {
-  // If both have order field, sort by order
+  if (b.data.year !== a.data.year) return b.data.year - a.data.year;
   if (a.data.order !== undefined && b.data.order !== undefined) {
     return a.data.order - b.data.order;
   }
-  // If only one has order, prioritize it
   if (a.data.order !== undefined) return -1;
   if (b.data.order !== undefined) return 1;
-  // Otherwise sort by year (descending), then alphabetically by title
-  if (b.data.year !== a.data.year) return b.data.year - a.data.year;
   return a.data.title.localeCompare(b.data.title);
 });
+
+/**
+ * The sorted artefacts, grouped under the year each belongs to
+ */
+const artefactsByYear = [...new Set(sortedArtefacts.map((a) => a.data.year))].map(
+  (year) => ({
+    year,
+    artefacts: sortedArtefacts.filter((a) => a.data.year === year),
+  }),
+);
 
 /**
  * Total count of artefacts for statistics display
@@ -54,7 +57,7 @@ const featuredCount = sortedArtefacts.filter((p) => p.data.featured).length;
     type="website"
   />
 
-  <main class="page-container">
+  <main class="page-container page-container--wide">
     <header class="page-header">
       <h1 class="page-title">{pagesConfig.artefacts.heading}</h1>
       <p class="page-intro">
@@ -67,25 +70,60 @@ const featuredCount = sortedArtefacts.filter((p) => p.data.featured).length;
 
     {
       sortedArtefacts.length > 0 ? (
-        <div class="card-list">
-          {sortedArtefacts.map((artefact) => (
-            <ArtefactCard
-              title={artefact.data.title}
-              slug={artefact.id}
-              description={artefact.data.description}
-              frustration={artefact.data.frustration}
-              year={artefact.data.year}
-              tools={artefact.data.tools}
-              domains={artefact.data.domains}
-              featured={artefact.data.featured}
-              status={artefact.data.status}
-              relatedArtefacts={artefact.data.relatedArtefacts}
-            />
-          ))}
-        </div>
+        <YearRail
+          years={artefactsByYear.map(({ year, artefacts }) => ({
+            year,
+            count: artefacts.length,
+          }))}
+        >
+          <div class="year-groups">
+            {artefactsByYear.map(({ year, artefacts }) => (
+              <section class="year-group" aria-labelledby={`year-${year}`}>
+                <h2 class="year-heading" id={`year-${year}`}>
+                  {year}
+                </h2>
+                <div class="card-list card-list--grid">
+                  {artefacts.map((artefact) => (
+                    <ArtefactCard
+                      title={artefact.data.title}
+                      slug={artefact.id}
+                      description={artefact.data.description}
+                      frustration={artefact.data.frustration}
+                      satisfaction={artefact.data.satisfaction}
+                      tools={artefact.data.tools}
+                      domains={artefact.data.domains}
+                      featured={artefact.data.featured}
+                      status={artefact.data.status}
+                      relatedArtefacts={artefact.data.relatedArtefacts}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </YearRail>
       ) : (
         <p class="empty-state">No artefacts available yet.</p>
       )
     }
   </main>
 </BaseLayout>
+
+<style>
+  .year-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .year-heading {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+    /* A link to a year lands with its heading clear of the site header and
+       of the row of years, where that sits under it. */
+    scroll-margin-top: var(--year-rail-offset, 6rem);
+  }
+</style>

@@ -2,7 +2,7 @@
 /**
  * ArtefactCard Component
  *
- * Displays an artefact or case study entry in a card format with year, outcome summary,
+ * Displays an artefact or case study entry in a card format with outcome summary,
  * and technology stack. Extends BaseCard component with artefact-specific features including
  * an optional featured badge, status indicator, and automatic tech stack truncation.
  *
@@ -14,7 +14,6 @@
  *   title="E-commerce Platform Redesign"
  *   slug="ecommerce-redesign"
  *   description="Increased conversion rate by 45% and reduced cart abandonment"
- *   year={2024}
  *   tools={['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Stripe']}
  *   featured={true}
  *   status="completed"
@@ -23,7 +22,6 @@
  */
 
 import BaseCard from "./BaseCard.astro";
-import ForwardLink from "./ForwardLink.astro";
 import Gauge from "./Gauge.astro";
 
 interface Props {
@@ -36,17 +34,17 @@ interface Props {
   /** Brief summary of artefact outcomes */
   description: string;
 
-  /** Year the artefact was completed */
-  year: number;
-
   /** Optional array of tools/technologies used (displays max 4, shows "+N" for remaining) */
   tools?: string[];
 
   /** Optional array of domain areas */
   domains?: string[];
 
-  /** Frustration level (0-100) */
+  /** Frustration level before the artefact (0-100), the tick on the gauge */
   frustration?: number;
+
+  /** Satisfaction level with the outcome (0-100), the fill of the gauge */
+  satisfaction?: number;
 
   /** Whether to display the featured badge (default: false) */
   featured?: boolean;
@@ -62,10 +60,10 @@ const {
   title,
   slug,
   description,
-  year,
   tools = [],
   domains = [],
   frustration,
+  satisfaction,
   featured = false,
   status = "completed",
   relatedArtefacts = [],
@@ -82,6 +80,10 @@ const statusConfig = {
   archived: { label: "Archived", class: "status--archived" },
 };
 const statusInfo = statusConfig[status];
+
+// An artefact with neither number above zero has not been rated yet, and
+// gets no gauge.
+const isRated = (frustration ?? 0) > 0 || (satisfaction ?? 0) > 0;
 ---
 
 <BaseCard href={`/artefacts/${slug}`} class="artefact-card">
@@ -107,8 +109,15 @@ const statusInfo = statusConfig[status];
 
   <span slot="title" class="title-row">
     {title}
-    <span class="year">{year}</span>
-    {frustration != null && <Gauge value={frustration} invert />}
+    {
+      isRated && (
+        <Gauge
+          value={satisfaction ?? 0}
+          marker={frustration}
+          title={`Satisfaction ${satisfaction ?? 0} · Frustration ${frustration ?? 0}`}
+        />
+      )
+    }
   </span>
   <Fragment slot="description">{description}</Fragment>
 
@@ -130,8 +139,6 @@ const statusInfo = statusConfig[status];
       </div>
     )
   }
-
-  <ForwardLink text="Why does this exist?" />
 </BaseCard>
 
 <style>
@@ -184,14 +191,9 @@ const statusInfo = statusConfig[status];
 
   .title-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
-  }
-
-  .year {
-    font-size: 0.8rem;
-    color: var(--color-text-muted);
-    font-weight: 400;
+    gap: 0.25rem 0.75rem;
   }
 
   .tag--related {

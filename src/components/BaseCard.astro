@@ -71,6 +71,11 @@ const { href, class: className } = Astro.props;
     background: var(--color-bg-elevated);
   }
 
+  /* Whatever ends the card, the card's own padding is the space below it. */
+  .base-card > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
   .card-meta {
     display: block;
     font-size: 0.6875rem;

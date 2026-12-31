@@ -10,6 +10,11 @@
   padding: 2rem 1.5rem;
 }
 
+/* For a page that lays its content out in columns. */
+.page-container--wide {
+  max-width: 1100px;
+}
+
 .page-header {
   margin-bottom: 3rem;
 }
@@ -62,6 +67,13 @@
   gap: 1.5rem;
 }
 
+/* Two cards to a row, each row as tall as its taller card. */
+.card-list--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
 /* ============================================
    EMPTY STATE
    ============================================ */
@@ -87,6 +99,10 @@
 
   .page-intro {
     font-size: 1rem;
+  }
+
+  .card-list--grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tags-list {
