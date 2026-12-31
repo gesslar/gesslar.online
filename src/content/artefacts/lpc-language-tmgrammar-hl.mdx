@@ -6,20 +6,44 @@ urls:
     icon: github
   - href: https://www.npmjs.com/package/@gesslar/lpc-language-tmgrammar-hl
     icon: simple-icons:npm
-problem: ""
+
 description: >
-  TextMate grammar for LPC (Lars Pensjö C) syntax highlighting.
+  TextMate grammar for LPC (Lars Pensjö C) syntax highlighting for use in
+  editors, websites, or anywhere really, like Markdown parsers or mdv.
+
+problem: >
+  It's suprisingly difficult to get anything to behave well for syntax
+  highlighting when the language you're writing in is somewhat adjacent to an
+  existing one, uses the same file extensions for its source code as that
+  other language, and is incredibly niche. For years, LPC coders have been
+  putting up with C syntax highlighting and just glazing over the
+  idiosyncracies of language differences.
+
 outcome: >
   Highlighting for .c, .h and .lpc files, published to npm for Shiki and for
   Astro and Starlight sites. The package ships two grammars: the main LPC
   grammar, and an injection grammar for LPCDoc that adds Markdown formatting,
-  fenced code blocks and @example highlighting inside doc comments.
-frustration: 0
-satisfaction: 0
+  fenced code blocks and `@example` highlighting inside doc comments.
+
+  Includes [lpcdoc](lpcdoc) integration via grammar injectable.
+
+  Automatically syncs from upstream [LPC Language Service](https://github.com/jlchmura/lpc-language-server/)
+  from [jlmchura](https://github.com/jlchmura/), which itself borrows from the
+  [LPC Language syntax highlighting](https://github.com/GwennKoi/vscode-lpc-lang)
+  extension by [GwennKoi](https://github.com/GwennKoi/).
+
+frustration: 35
+satisfaction: 100
+
 domains:
   - LPC
-tools: []
+
+tools:
+  - JavaScript
+
 relatedArtefacts:
   - lpcdoc
+  - oxidus-mudlib
+
 featured: false
 ---
