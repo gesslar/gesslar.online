@@ -46,7 +46,7 @@ const totalArtefacts = sortedArtefacts.length;
 const featuredCount = sortedArtefacts.filter((p) => p.data.featured).length;
 ---
 
-<BaseLayout>
+<BaseLayout search={false}>
   <SEO
     slot="head"
     title={pagesConfig.artefacts.title}

@@ -109,13 +109,13 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
         }
       </div>
       <h1>{title}</h1>
-      <div class="case-study-meta">
+      <div class="case-study-meta" data-pagefind-ignore>
         <span class="meta-item">{year}</span>
         <span class="meta-separator">·</span>
         <span class="meta-item">{readingTime}</span>
       </div>
       <p class="outcome-summary">{description}</p>
-      <div class="artefact-urls">
+      <div class="artefact-urls" data-pagefind-ignore>
         <ul>
           {
             urls?.map((url) => (
@@ -173,7 +173,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     <!-- Related Artefacts Section -->
     {
       relatedArtefacts && relatedArtefacts.length > 0 && (
-        <section class="case-study-section">
+        <section class="case-study-section" data-pagefind-ignore>
           <h2>Related Artefacts</h2>
           <div class="tech-stack-list">
             {relatedArtefacts.map((rp) => (

@@ -13,6 +13,7 @@
  * - Prevents flash of wrong theme on page load
  * - Astro View Transitions support with theme persistence
  * - Sticky navigation header
+ * - Marks the page content for the search index (data-pagefind-body)
  * - Global CSS imports (global, typography, utilities)
  * - Responsive layout structure
  *
@@ -46,6 +47,16 @@ import { siteConfig } from "../config";
 import "../styles/global.css";
 import "../styles/typography.css";
 import "../styles/utilities.css";
+
+interface Props {
+  /**
+   * Whether the page's content goes into the search index. Pages that only
+   * list other pages pass false, so a search finds the page itself.
+   */
+  search?: boolean;
+}
+
+const { search = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -108,7 +119,7 @@ import "../styles/utilities.css";
     <header class="site-header" transition:persist>
       <Navigation />
     </header>
-    <main>
+    <main data-pagefind-body={search ? "" : undefined}>
       <slot />
     </main>
     <Footer />
