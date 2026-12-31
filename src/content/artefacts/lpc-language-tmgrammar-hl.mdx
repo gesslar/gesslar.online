@@ -6,20 +6,98 @@ urls:
     icon: github
   - href: https://www.npmjs.com/package/@gesslar/lpc-language-tmgrammar-hl
     icon: simple-icons:npm
-problem: ""
+
 description: >
-  TextMate grammar for LPC (Lars Pensjö C) syntax highlighting.
+  TextMate grammar for LPC (Lars Pensjö C) syntax highlighting for use in
+  editors, websites, or anywhere really, like Markdown parsers or mdv.
+
+problem: >
+  It's suprisingly difficult to get anything to behave well for syntax
+  highlighting when the language you're writing in is somewhat adjacent to an
+  existing one, uses the same file extensions for its source code as that
+  other language, and is incredibly niche. For years, LPC coders have been
+  putting up with C syntax highlighting and just glazing over the
+  idiosyncracies of language differences.
+
 outcome: >
   Highlighting for .c, .h and .lpc files, published to npm for Shiki and for
   Astro and Starlight sites. The package ships two grammars: the main LPC
   grammar, and an injection grammar for LPCDoc that adds Markdown formatting,
-  fenced code blocks and @example highlighting inside doc comments.
-frustration: 0
-satisfaction: 0
+  fenced code blocks and `@example` highlighting inside doc comments.
+
+  Includes [lpcdoc](/artefacts/lpcdoc) integration via grammar injectable.
+
+  Automatically syncs from upstream [LPC Language Service](https://github.com/jlchmura/lpc-language-server/)
+  from [jlmchura](https://github.com/jlchmura/), which itself borrows from the
+  [LPC Language syntax highlighting](https://github.com/GwennKoi/vscode-lpc-lang)
+  extension by [GwennKoi](https://github.com/GwennKoi/).
+
+frustration: 35
+satisfaction: 100
+
 domains:
   - LPC
-tools: []
+  - NPM
+
+tools:
+  - JavaScript
+  - Node.js
+
 relatedArtefacts:
   - lpcdoc
+  - lpml-language-tmgrammar-hl
+
 featured: false
 ---
+
+### Example
+
+```lpc
+/**
+ * Reduces an array to a single value by applying a function to each element.
+ * The function accumulates a result as it processes each element.
+ *
+ * @param {mixed*} arr Array to reduce
+ * @param {function} fun Function taking (accumulator, current_value, index, array, ...arg)
+ * @param {mixed} [init=arr[0]] Initial value for accumulator
+ * @param {mixed} [arg] Additional arguments passed to the callback starting at $5
+ * @returns {mixed} Final accumulated value
+ *
+ * @example
+ * int *nums = ({1, 2, 3, 4});
+ * // Sum all numbers
+ * int sum = reduce(nums, (: $1 + $2 :), 0);
+ * // Multiply all numbers
+ * int product = reduce(nums, (: $1 * $2 :), 1);
+ */
+varargs mixed reduce(mixed *arr, function fun, mixed init, mixed arg...) {
+  mixed result;
+  int start, i;
+
+  if(!pointerp(arr))
+    error("Bad argument 1 to reduce");
+
+  if(!valid_function(fun))
+    error("Bad argument 2 to reduce");
+
+  // If no initial value and array is empty, error
+  if(!sizeof(arr) && nullp(init))
+    error("Reduce of empty array with no initial value");
+
+  // If no initial value, use first element
+  if(nullp(init)) {
+    result = arr[0];
+    start = 1;
+  } else {
+    result = init;
+    start = 0;
+  }
+
+  arg = pointerp(arg) && sizeof(arg) ? arg : ({});
+
+  for(i = start; i < sizeof(arr); i++)
+    result = fun(result, arr[i], i, arr, arg...);
+
+  return result;
+}
+```

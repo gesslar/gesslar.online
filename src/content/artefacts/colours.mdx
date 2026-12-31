@@ -6,6 +6,11 @@ urls:
     icon: github
   - href: https://www.npmjs.com/package/@gesslar/colours
     icon: simple-icons:npm
+
+description: >
+  256 colours for your terminal expressions. Template literal-based ANSI colour
+  library.
+
 problem: >
   I was writing terminal CLI app and I needed colours. And I lived with the
   `ansi-colors` package for a bit before I got fed up with function-gated
@@ -17,20 +22,27 @@ problem: >
   solve a problem that doesn't really exist? That's how I felt. Why should I chain().functions().to().get().what().I().need()?
   It just felt... gross and unnecessary. ANSI needs to do what ANSI needs to
   do! Let it be itself!
-description: >
-  256 colours for your terminal expressions. Template literal-based ANSI colour
-  library.
+
 outcome: >
   A template literal-based ANSI colour library that just lets you write colours
   the way they should be written. Full 256-colour support, bold/italic/underline
   and friends, semantic aliases, and no function chaining in sight. Also comes
   with a CLI tool so you can see what you're working with. ANSI, unchained.
+
 frustration: 55
 satisfaction: 100
+
 domains:
-  - DX
   - CLI
+  - NPM
+
 tools:
-  - JavaScript (VJS)
+  - Node.js
+  - JavaScript
+  - uglier
+
+relatedArtefacts:
+  - uglier
+
 featured: false
 ---

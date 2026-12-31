@@ -6,17 +6,34 @@ urls:
     icon: home
   - href: https://github.com/gesslar/spec.gesslar.dev
     icon: github
-problem: ""
+
 description: >
   A documentation format for LPC doc comments.
+
+problem: >
+
 outcome: >
   LPCDoc is a spec for annotating LPC (Lars Pensjö C) source with structured
-  doc comments: a /** block placed right before the thing it describes, with
-  tags such as @param, @returns, @example, @throws, @errors and @deprecated.
-  It lives on spec.gesslar.dev beside my other specs, with pages for the tags,
-  the types and worked examples.
-frustration: 0
-satisfaction: 0
-tools: []
+  doc comments: a `/**` block placed right before the thing it describes, with
+  tags such as `@param`, `@returns`, `@example`, `@throws`, `@errors` and @deprecated.
+  It lives on [spec.gesslar.dev](https://spec.gesslar.dev/lpcdoc/) beside my other specs, with pages for the tags,
+  the types and examples.
+
+frustration: 10
+satisfaction: 100
+
+domains:
+  - LPC
+  - Documentation
+
+tools:
+  - YAML
+  - Astro
+  - Starlight
+  - lpc-language-tmgrammar-hl
+
+relatedArtefacts:
+  - lpc-language-tmgrammar-hl
+
 featured: false
 ---
