@@ -4,17 +4,45 @@ year: 2025
 urls:
   - href: https://github.com/gesslar/Hex
     icon: github
-problem: ""
+  - href: https://open-vsx.org/extension/gesslar/hex-theme-validator
+    icon: extensions
+  - href: https://marketplace.visualstudio.com/items?itemName=gesslar.hex-theme-validator
+    icon: extensions
+
 description: >
-  VS Code extension for validating color theme files.
+  VS Code extension for validating sassy-generated color theme files.
+
+problem: >
+  I needed a way to validate sassy-generated Visual Studio Code colour themes.
+  I would have prefered to have done this in the sassy tool, but it is CLI
+  and VS Code doesn't surface anything outside of being directly inside VS
+  Code. *annoying*
+
+  So, I did open an [issue](https://github.com/microsoft/vscode/issues/263108)
+  to serve as a feature request. But, who knows when the behemoth will get
+  around to it. So, here we are.
+
 outcome: >
   A Visual Studio Code extension that validates VS Code color theme files
   against the official workbench color schema. It checks for format
   correctness, identifies deprecated properties, flags unknown properties,
   shows coverage statistics, and provides live revalidation with
   click-to-navigate error handling and search filtering capabilities.
-frustration: 0
-satisfaction: 0
-tools: []
+
+  I'm giving this a satisfication that I do because while I'm satisfied that
+  it gives me the result that I want, it's not how I want it. It would
+  be leagues better for VS Code to provide the information without having
+  to live inside the editor.
+
+frustration: 75
+satisfaction: 50
+
+tools:
+  - JavaScript (VJS)
+domains:
+  - VS Code
+relatedArtefacts:
+  - sassy
+  - sassy-but-gui
 featured: false
 ---
