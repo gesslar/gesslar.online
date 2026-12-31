@@ -128,7 +128,7 @@ export const siteConfig = {
     { label: 'Artefacts', href: '/artefacts' },
     // { label: 'Writing', href: '/writing' },
     // { label: 'Uses', href: '/uses' },
-    { label: 'Unlicense', href: '/unlicense' },
+    { label: '0BSD', href: '/0bsd' },
     { label: 'Why', href: '/why' },
     // { label: 'Contact', href: '/contact' },
   ],

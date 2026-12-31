@@ -1,0 +1,234 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SEO from "../components/SEO.astro";
+import { pagesConfig } from "../pages.config";
+---
+
+<BaseLayout>
+  <SEO
+    slot="head"
+    title={pagesConfig.zeroBsd.title}
+    description={pagesConfig.zeroBsd.description}
+    type="website"
+  />
+  <div class="license-page">
+    <section class="content">
+      <h1>{pagesConfig.zeroBsd.heading}</h1>
+      <p>
+        I'm gonna get some hate for this, probably, but after some some deep
+        introspection, I have arrived at: who cares?
+      </p>
+      <p>
+        I pick 0BSD because it affords the greatest amount of
+        flexibility of any open source license. It's the most fire-and-forget
+        way of distribution that I can find.
+      </p>
+      <p>
+        It is a license, technically, but only just: one sentence of permission
+        and a disclaimer. This thing, <em>waving broadly at an artefact</em>, is
+        still mine on paper, and that is where my involvement ends. Do whatever
+        you like with it. You owe me no notice, no credit, and no conditions.
+      </p>
+      <h2>Why do I use 0BSD?</h2>
+      <p>For several reasons.</p>
+      <h3>I'm writing open source</h3>
+      <p>
+        I remember when I started exploring open source and was massively
+        confused by the seeming dissonance of &quot;free as in freedom&quot;
+        being shipped with a crate of conditions on that freedom. And there were
+        so <em>many different</em> flavours of them. And in the end, they all had
+        the same adjacency to raspberry.
+      </p>
+      <h3>I'm not inventing anything new</h3>
+      <p>
+        Yes, I understand the difference between a license and a patent. But, I
+        feel that the same principle applies: Novel? Okay, protect it.
+        Otherwise? Why?
+      </p>
+      <h3>My stuff isn't amazing</h3>
+      <p>
+        I mean I like it. And the robots all tell me how great my stuff is, but
+        I know well enough that not only am I not introducing anything new into
+        the free economy, it's averagely implemented, and probably includes some
+        spicy poop bomb in there somewhere.
+      </p>
+      <p>
+        Don't get me wrong. I'm not ever writing software or anything with the
+        aim of mediocrity. I try hard to make my stuff robost, and error-free,
+        and all of the good things we promise to Santa, but, for the sake of
+        transparency, I am not really fooled to think that I have done a major
+        skill. Merely I've just identified what needs to be done and then
+        wrestled it until it got done (probably&trade;); having assembled common
+        ideas and patterns into a slurry of works-pretty-well.
+      </p>
+    </section>
+
+    <section class="license">
+      <h1>License Comparison</h1>
+      <p>
+        I know the MIT license is widely use for the same or similar goals as
+        above, but it still doesn't quite fit where I like to position me and my
+        stuff.
+      </p>
+      <p>
+        Below is an table of some of the more salient differences between the
+        MIT license and 0BSD. With opinionated colourisation.
+      </p>
+      <table class="license-compare">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>MIT</th>
+            <th>0BSD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>License text required in distributions</td>
+            <td class="bad">Yes</td>
+            <td class="good">No</td>
+          </tr>
+          <tr>
+            <td>Copyright notice required</td>
+            <td class="bad">Yes</td>
+            <td class="good">No</td>
+          </tr>
+          <tr>
+            <td>Attribution required</td>
+            <td class="bad">Yes</td>
+            <td class="good">No</td>
+          </tr>
+          <tr>
+            <td>Can be used in proprietary software</td>
+            <td class="good">Yes</td>
+            <td class="good">Yes</td>
+          </tr>
+          <tr>
+            <td>Can be sublicensed</td>
+            <td class="good">Yes (named in the grant)</td>
+            <td class="meh">In effect (not named, nothing prevents it)</td>
+          </tr>
+          <tr>
+            <td>Minimum required boilerplate</td>
+            <td class="bad">Copyright + permission notice in every copy</td>
+            <td class="good">Nothing</td>
+          </tr>
+          <tr>
+            <td>Legal robustness across jurisdictions</td>
+            <td class="good">Strong</td>
+            <td class="good">Strong (a plain copyright license)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <style>
+    .license-page {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 8rem;
+
+      .heading {
+        margin-bottom: 3rem;
+
+        h1 {
+          font-size: 1.125rem;
+          font-weight: 500;
+          color: var(--color-text-muted);
+          margin-bottom: 1.5rem;
+          letter-spacing: 0.01em;
+        }
+      }
+
+      .content {
+        font-size: 1rem;
+        color: var(--color-text-muted);
+        line-height: 1.6;
+
+        h1 {
+          font-size: 1.125rem;
+          font-weight: 500;
+          color: var(--color-text-muted);
+          margin-bottom: 1.5rem;
+          letter-spacing: 0.01em;
+        }
+
+        h2 {
+          font-size: 1rem;
+          font-weight: 300;
+          color: var(--color-text-muted);
+          margin-bottom: 1rem;
+          letter-spacing: 0.01em;
+        }
+
+        h3 {
+          font-size: 1rem;
+          font-weight: 300;
+          color: var(--color-text-muted);
+          margin-bottom: 1rem;
+          letter-spacing: 0.01em;
+          font-variant: small-caps;
+        }
+
+        p {
+          .aside {
+            display: block;
+            color: var(--color-text-muted);
+            font-weight: 200;
+            padding: 0.5em 1em;
+            border-radius: 1em;
+            margin: 1rem 1rem;
+            background-color: #ffffff03;
+          }
+        }
+      }
+
+      .license {
+        h1 {
+          font-size: 1.125rem;
+          font-weight: 500;
+          color: var(--color-text-muted);
+          margin: 1.5rem 0;
+          letter-spacing: 0.01em;
+        }
+
+        table.license-compare {
+          tbody {
+            td {
+              &.good {
+                color: var(--color-success);
+              }
+
+              &.bad {
+                color: var(--color-error);
+              }
+
+              &.meh {
+                color: var(--color-warning);
+              }
+            }
+          }
+        }
+
+        .separator {
+          color: var(--color-text-muted);
+          user-select: none;
+        }
+      }
+    }
+
+    @media (max-width: 640px) {
+      .why-page {
+        padding: 4rem 1rem 6rem;
+
+        .heading {
+          margin-bottom: 4rem;
+
+          h1 {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  </style>
+</BaseLayout>

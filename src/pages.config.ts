@@ -89,12 +89,12 @@ export const pagesConfig = {
   },
 
   /**
-   * Why page (/why)
+   * 0BSD page (/0bsd)
    */
-  unlicense: {
-    title: "Unlicense",
-    description: "What is the Unlicense and why do I use it nearly exclusively?",
-    heading: "Unlicense",
+  zeroBsd: {
+    title: "0BSD",
+    description: "What is 0BSD and why do I use it nearly exclusively?",
+    heading: "0BSD",
     intro: "This is going to be a bit ranty..."
   },
 
