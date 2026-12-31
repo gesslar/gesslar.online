@@ -85,7 +85,11 @@ async function searchRepositories(token, qualifiers) {
   const repositories = []
 
   for(let page = 1; ; page++) {
-    const {total_count: total, items} = await searchPage(token, query, page)
+    const {total_count: total, incomplete_results: incomplete, items} = await searchPage(token, query, page)
+
+    // GitHub answers 200 with part of the matches when a search times out.
+    if(incomplete)
+      throw new Error(`GitHub returned incomplete results for "${query}"`)
 
     if(total > SEARCH_LIMIT)
       throw new Error(`"${query}" matches ${total} results and GitHub serves only ${SEARCH_LIMIT}; split the query`)
