@@ -126,11 +126,8 @@ export const siteConfig = {
    */
   nav: [
     { label: 'Artefacts', href: '/artefacts' },
-    // { label: 'Writing', href: '/writing' },
-    // { label: 'Uses', href: '/uses' },
     { label: '0BSD', href: '/0bsd' },
     { label: 'Why', href: '/why' },
-    // { label: 'Contact', href: '/contact' },
   ],
 } as const;
 
