@@ -55,37 +55,17 @@ export const pagesConfig = {
    */
   home: {
     title: 'Home',
-    description: 'Engineering leader specializing in system architecture, technical decision-making, and delivering measurable business impact.',
+    description: 'The personal, technical diary of Brian M. Workman (gesslar), detailing various coding solutions to problems I (he?) discovered.',
   },
 
   /**
    * Artefacts listing page (/artefacts)
    */
   artefacts: {
-    title: 'Artefacts - Case Studies',
-    description: 'Detailed case studies showcasing problem-solving approach, technical decisions, and measurable impact across various engineering artefacts.',
+    title: 'Artefacts',
+    description: 'Detailed case studies showcasing problem spaces, technical decisions around solving them, and the measurable impact across various domains of interest.',
     heading: 'Artefacts',
-    intro: 'Case studies that demonstrate how I approach complex problems, make technical decisions, and deliver measurable impact. Each artefact tells the story of the challenges, the decisions made, and the outcomes achieved.',
-  },
-
-  /**
-   * Writing/blog listing page (/writing)
-   */
-  writing: {
-    title: 'Writing - Technical Articles & Insights',
-    description: 'Technical articles, insights, and lessons learned from building software systems and solving engineering challenges.',
-    heading: 'Writing',
-    intro: 'Technical articles, insights, and lessons learned from building software systems. I write about architecture decisions, engineering practices, and the challenges of delivering reliable software at scale.',
-  },
-
-  /**
-   * Uses/tools page (/uses)
-   */
-  uses: {
-    title: 'Uses - Tools, Stack & Environment',
-    description: 'A comprehensive list of the tools, technologies, and environment I use for development work.',
-    heading: 'Uses',
-    intro: 'A transparent look at the tools, technologies, and environment that power my development workflow. This page documents what I use and why, helping other engineers discover useful tools and understand my technical context.',
+    intro: "Welcome to the Gesslar Extended Universe: a pile of tools, packages and websites, each one a grudge I held long enough to fix (until I stopped noticing (and then I did more until it was really fixed (this is getting recursive))).",
   },
 
   /**
