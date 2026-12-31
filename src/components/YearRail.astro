@@ -56,14 +56,37 @@ const { years } = Astro.props;
   /** How far past where a jump lands it, in pixels, a heading still counts as reached. */
   const SLACK = 24;
 
-  /** How long, in milliseconds, a clicked link stays marked before scrolling decides again. */
-  const HOLD = 500;
+  /** How far, in pixels, a heading may sit from where a jump lands it and still count as there. */
+  const NEAR = 2;
 
   let layout: HTMLElement | null = null;
   let track: HTMLElement | null = null;
   let links: HTMLAnchorElement[] = [];
-  let heldUntil = 0;
+  /** The link someone clicked, for as long as the page sits where that jump put it */
+  let held: HTMLAnchorElement | null = null;
   let queued = false;
+
+  /** Whether the page is scrolled as far down as it goes */
+  const atFoot = () => {
+    const { scrollHeight, clientHeight } = document.documentElement;
+    return window.scrollY + clientHeight >= scrollHeight - NEAR;
+  };
+
+  /** How far below the top of the window a jump to this heading lands it */
+  const landing = (heading: HTMLElement) =>
+    parseFloat(getComputedStyle(heading).scrollMarginTop) || 0;
+
+  /**
+   * Whether the page sits where a jump to this link's year puts it: the
+   * heading at its landing place, or short of it with no page left to scroll.
+   */
+  const landed = (link: HTMLAnchorElement) => {
+    const heading = document.getElementById(link.hash.slice(1));
+    if (!heading) return false;
+
+    const short = heading.getBoundingClientRect().top - landing(heading);
+    return Math.abs(short) <= NEAR || (short > 0 && atFoot());
+  };
 
   /**
    * Marks one link as the year being read. Where the links are a row too long
@@ -105,24 +128,29 @@ const { years } = Astro.props;
    * Marks the link of the last year whose heading has reached the place a jump
    * would land it. At the foot of the page that is the last year, since the
    * short groups there can never scroll that far up.
+   *
+   * A clicked year stays marked instead, until the page moves off the place
+   * that jump put it.
    */
   const update = () => {
     queued = false;
     place();
-    if (links.length === 0 || performance.now() < heldUntil) return;
+    if (links.length === 0) return;
 
-    const { scrollHeight, clientHeight } = document.documentElement;
-    const atFoot = window.scrollY + clientHeight >= scrollHeight - 2;
+    if (held) {
+      if (landed(held)) return;
+      held = null;
+    }
+
     let current = links[0];
 
-    if (atFoot) {
+    if (atFoot()) {
       current = links[links.length - 1];
     } else {
       for (const link of links) {
         const heading = document.getElementById(link.hash.slice(1));
         if (!heading) continue;
-        const lands = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0;
-        if (heading.getBoundingClientRect().top <= lands + SLACK) current = link;
+        if (heading.getBoundingClientRect().top <= landing(heading) + SLACK) current = link;
       }
     }
 
@@ -139,12 +167,20 @@ const { years } = Astro.props;
   window.addEventListener("resize", queue, { passive: true });
 
   // The year someone asks for is the year marked, even where its heading
-  // cannot reach the top of the window.
+  // cannot reach the top of the window. The check that follows lets go of it
+  // if the page did not go there.
   document.addEventListener("click", (event) => {
     const link = (event.target as Element).closest<HTMLAnchorElement>(".year-rail a");
     if (!link) return;
+
+    // These open the link somewhere else and leave this page where it is.
+    const leavesWindow =
+      event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey;
+    if (leavesWindow) return;
+
     mark(link);
-    heldUntil = performance.now() + HOLD;
+    held = link;
+    queue();
   });
 
   // Runs on the first load and again after each page transition.
@@ -152,7 +188,7 @@ const { years } = Astro.props;
     layout = document.querySelector<HTMLElement>(".year-layout");
     track = document.querySelector<HTMLElement>(".year-rail-track");
     links = [...document.querySelectorAll<HTMLAnchorElement>(".year-rail a")];
-    heldUntil = 0;
+    held = null;
     update();
   });
 </script>
