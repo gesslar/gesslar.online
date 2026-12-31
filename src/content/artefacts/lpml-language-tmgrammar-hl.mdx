@@ -11,23 +11,63 @@ description: >
   TextMate grammar for LPML (LPC Markup Language) syntax highlighting.
 
 problem: >
+  This was less of a problem from any other upstream but my own. I created
+  [LPML](lpml) as a way to express, in a friendly way, configurations for,
+  well, any kind of configuration one might need. And I didn't like JSON for
+  this, so, why not make a whole new thing. But in the end, I needed syntax
+  highlighting for it, because it didn't quite fit YAML, or JSON, or JSON5,
+  after which this language was modelled. So it was my own itch to scratch.
+  An itch that I authored.
+
+  YAML is very friendly, but I didn't want to write an LPC YAML parser when I
+  could just borrow the things that I liked and breed a little interspecial
+  baby of my own that worked exactly how I wanted.
 
 outcome: >
   One TextMate grammar for .lpml files, published to npm so the same
   highlighting shows up everywhere: Shiki on its own, Astro and Starlight
   sites, and the LPML VS Code extension.
 
-frustration: 0
-satisfaction: 0
+frustration: 10
+satisfaction: 100
 
 domains:
   - LPC
 
-tools: []
+tools:
+  - JavaScript
+  - Node.js
 
 relatedArtefacts:
   - lpml
   - lpml-extension
+  - lpc-language-tmgrammar-hl
 
 featured: false
 ---
+
+### Example
+
+```lpml
+{
+  id: ["gambeson", "armour"],
+  adj: ["padded", "wool"],
+  name: "padded wool gambeson",
+  short: "padded wool gambeson",
+  long: "This gambeson is sewn from a dozen layers of wool and coarse linen,"
+        "quilted in vertical channels from collar to hem. It falls to the"
+        "upper thigh and fastens down the front with wooden toggles. The"
+        "layers give under a blow and spread its force, and the whole"
+        "garment is light enough to wear through a long day without"
+        "complaint.",
+  mass: 60,
+  value: 18,
+  slot: "torso",
+  ac: 1.0,
+  defence: {
+    slashing: 0.5,
+    piercing: 0.5,
+    bludgeoning: 1.0,
+  },
+}
+```
