@@ -76,7 +76,13 @@ const pagefindInDev = () => ({
 
       res.setHeader('Content-Type', pagefindTypes[extname(file)] ?? 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
-      createReadStream(file).pipe(res);
+      // A build can replace the file between the check above and the read.
+      createReadStream(file)
+        .on('error', () => {
+          if (!res.headersSent) res.statusCode = 404;
+          res.end();
+        })
+        .pipe(res);
     });
   },
 });

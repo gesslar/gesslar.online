@@ -9,7 +9,8 @@
  * Features:
  * - Loads Pagefind on first open, so pages that never search never fetch it
  * - Opens with the button, Ctrl+K (Cmd+K on a Mac), or /
- * - Arrow keys move through the results, Enter opens the first one
+ * - Arrow keys move through the results, Enter opens the first one, waiting
+ *   for the typed term's own results if they have not arrived
  * - Closes on Escape, on a click outside the panel, and on navigation
  *
  * The index comes from a build. `astro dev` serves the last build's index (see
@@ -101,6 +102,12 @@
   let pagefind: Promise<Pagefind> | undefined;
   let failed = false;
 
+  /** The term the listed results answer. They are stale while it differs from the input. */
+  let shownFor = "";
+
+  /** Enter was pressed on a term whose results have not arrived yet. */
+  let openFirst = false;
+
   /**
    * Loads Pagefind once and keeps it. A failed load is kept too, until the
    * dialog next opens, so typing does not repeat a request that just failed.
@@ -156,6 +163,7 @@
   const search = async (term: string) => {
     if (term.trim() === "") {
       list?.replaceChildren();
+      shownFor = term;
       say("");
 
       return;
@@ -177,6 +185,7 @@
       const total = found.results.length;
 
       show(results);
+      shownFor = term;
       say(
         total === 0
           ? `Nothing found for “${term}”.`
@@ -184,8 +193,14 @@
             ? `First ${LIMIT} of ${total} results.`
             : `${total} ${total === 1 ? "result" : "results"}.`,
       );
+
+      if (openFirst) {
+        openFirst = false;
+        resultLinks()[0]?.click();
+      }
     } catch {
       list?.replaceChildren();
+      shownFor = term;
       say(
         import.meta.env.DEV
           ? "No search index yet. Run npm run build once, then open search again."
@@ -235,7 +250,14 @@
     open();
   });
 
-  input?.addEventListener("input", () => void search(input.value));
+  input?.addEventListener("input", () => {
+    openFirst = false;
+    void search(input.value);
+  });
+
+  dialog?.addEventListener("close", () => {
+    openFirst = false;
+  });
 
   dialog?.addEventListener("keydown", (event) => {
     const links = resultLinks();
@@ -250,7 +272,9 @@
       else links[at - 1]?.focus();
     } else if (event.key === "Enter" && event.target === input) {
       event.preventDefault();
-      links[0]?.click();
+      // Results still on screen from an earlier term wait for their own.
+      if (shownFor === input?.value) links[0]?.click();
+      else openFirst = true;
     }
   });
 
@@ -345,7 +369,7 @@
     background: transparent;
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius-sm);
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
     font: inherit;
     font-size: var(--font-size-xs);
     cursor: pointer;
@@ -361,7 +385,7 @@
     margin: 0;
     padding: var(--space-sm) var(--space-md);
     border-top: 1px solid var(--color-border);
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
     font-size: var(--font-size-xs);
     line-height: var(--line-height-normal);
   }
