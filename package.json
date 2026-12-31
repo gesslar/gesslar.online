@@ -1,24 +1,17 @@
 {
   "name": "gesslar.online",
   "type": "module",
-  "version": "1.1.0",
-  "description": "A case-study-first portfolio theme for Astro",
-  "keywords": [
-    "astro",
-    "theme",
-    "portfolio",
-    "case-study",
-    "professional"
-  ],
-  "author": "Erland <hello@erland.me>",
+  "description": "This is my personal website. Unlike my other personal websites.",
+  "author": "gesslar",
   "repository": {
     "type": "git",
-    "url": "https://github.com/erlandv/case.git"
+    "url": "git+https://github.com/gesslar/gesslar.online.git"
   },
+  "license": "0BSD",
   "engines": {
     "node": ">=24.11.0"
   },
-  "homepage": "https://case.erland.me",
+  "homepage": "https://gesslar.online",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -27,17 +20,20 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.8",
-    "@astrojs/starlight": "^0.38.2",
-    "@iconify-json/codicon": "^1.2.51",
-    "@iconify-json/simple-icons": "^1.2.76",
-    "astro": "^6.1.3",
-    "astro-icon": "^1.1.5"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/starlight": "^0.43.4",
+    "@iconify-json/codicon": "^1.2.80",
+    "@iconify-json/simple-icons": "^1.2.108",
+    "astro": "^7.5.5",
+    "astro-icon": "^1.2.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@gesslar/uglier": "^2.4.0",
-    "@typescript-eslint/parser": "^8.58.0",
-    "eslint": "^10.1.0",
-    "typescript": "^5.9.3"
+    "@gesslar/uglier": "^2.4.2",
+    "@typescript-eslint/parser": "^8.79.0",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3"
   }
 }

@@ -32,6 +32,7 @@
   --color-related: #fb923c;
   --color-related-muted: rgba(249, 115, 22, 0.15);
   --color-related-border: rgba(249, 115, 22, 0.3);
+  --color-related-hover: #fed7aa;
 
   /* Gradient Colors */
   --gradient-text: linear-gradient(135deg, #e5e5e5 0%, #a3a3a3 100%);
@@ -139,6 +140,7 @@
   --color-related: #ea580c;
   --color-related-muted: rgba(249, 115, 22, 0.1);
   --color-related-border: rgba(249, 115, 22, 0.25);
+  --color-related-hover: #9a3412;
 
   /* Light mode gradients */
   --gradient-text: linear-gradient(135deg, #171717 0%, #525252 100%);

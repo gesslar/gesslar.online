@@ -1,3 +1,18 @@
+# Third-party components
+
+This site is released under the [0BSD](https://github.com/gesslar/gesslar.online/blob/main/LICENSE.txt)
+license. It was built from someone else's theme, listed here with the license
+it comes under.
+
+| Component | What this site uses it for | License | Copyright |
+| --- | --- | --- | --- |
+| [case](https://github.com/erlandv/case) | The Astro theme the site started from. Layouts, components and styles in `src/` derive from it. | [MIT](#case) | © 2025 Erland |
+
+## License texts
+
+### case
+
+```text
 MIT License
 
 Copyright (c) 2025 Erland
@@ -19,3 +34,4 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```

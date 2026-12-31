@@ -51,6 +51,23 @@ export default defineConfig({
   output: 'static',
 
   /**
+   * HTML whitespace handling
+   *
+   * Astro 7 changed the default to 'jsx', which strips the whitespace between
+   * inline elements. `true` keeps the output this site was written against.
+   */
+  compressHTML: true,
+
+  /**
+   * Scoped style strategy
+   *
+   * Starlight used to force 'where' and stopped at 0.43, which raises the
+   * specificity of every scoped rule. 'where' keeps the cascade this site's
+   * styles were written against.
+   */
+  scopedStyleStrategy: 'where',
+
+  /**
    * Astro integrations
    *
    * - MDX: Enables MDX support for rich content authoring with JSX components

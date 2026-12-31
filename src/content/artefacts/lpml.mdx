@@ -2,21 +2,28 @@
 title: lpml
 year: 2025
 urls:
+  - href: https://spec.gesslar.dev/lpml/
+    icon: home
   - href: https://github.com/gesslar/lpml
     icon: github
+  - href: https://www.npmjs.com/package/@gesslar/lpml
+    icon: simple-icons:npm
 problem: ""
 description: >
-  LPML Language Support for Visual Studio Code.
+  Decode LPML (LPC Markup Language) to JSON and encode JSON to LPML.
 outcome: >
-  A VS Code extension providing syntax highlighting, JSON schema-based
-  validation, intelligent formatting, and intellisense/completion for LPML
-  (LPC Markup Language) files. LPML is a human-friendly data serialization
-  format designed for MUD configuration files that extends JSON5 with features
-  like file includes, string concatenation, and spacey keys (YAML-style
-  unquoted keys), with fully configurable formatting options and sorting
-  commands.
+  LPML is a human-friendly data serialization format for MUD configuration
+  files. It extends JSON5 with spacey keys (YAML-style unquoted keys),
+  adjacent strings that join, and file includes. The spec lives on
+  spec.gesslar.dev. This package is the JavaScript port of the mudlib's
+  lpml_decode() and lpml_encode() simul_efuns, so a file written by either
+  side reads identically on the other. It works as a library and as an lpml
+  command.
 frustration: 0
 satisfaction: 0
 tools: []
+relatedArtefacts:
+  - lpml-extension
+  - lpml-language-tmgrammar-hl
 featured: false
 ---

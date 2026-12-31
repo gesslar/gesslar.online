@@ -6,8 +6,6 @@
  *
  * Collections:
  * - artefacts: Case studies with structured narrative format
- * - writing: Blog posts and articles
- * - uses: Tools, stack, and environment documentation
  *
  * All collections use the glob loader to read MDX files from their respective directories.
  * Schemas enforce data structure and provide TypeScript types throughout the application.
@@ -32,7 +30,14 @@ import { z } from 'astro/zod'
  * - Optional custom order for manual curation
  */
 const artefactsCollection = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/artefacts' }),
+  loader: glob({
+    pattern: '**/*.mdx',
+    base: './src/content/artefacts',
+    // A page's address is its file name in lower case, dots included, so
+    // schema.gesslar.dev.mdx is /artefacts/schema.gesslar.dev. The default
+    // would strip the dots.
+    generateId: ({ entry }) => entry.replace(/\.mdx$/, '').toLowerCase(),
+  }),
   schema: z.object({
     /** Artefact title */
     title: z.string(),
@@ -83,67 +88,6 @@ const artefactsCollection = defineCollection({
 });
 
 /**
- * Writing (Blog) Collection
- *
- * Blog posts and technical articles with MDX support.
- *
- * Features:
- * - Draft mode for unpublished content
- * - Publish and update dates
- * - Optional tags for categorization
- */
-const writingCollection = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/writing' }),
-  schema: z.object({
-    /** Article title */
-    title: z.string(),
-
-    /** Article description for SEO and previews */
-    description: z.string(),
-
-    /** Original publication date */
-    publishDate: z.coerce.date(),
-
-    /** Last updated date (optional) */
-    updatedDate: z.coerce.date().optional(),
-
-    /** Tags for categorization */
-    tags: z.array(z.string()).optional(),
-
-    /** Whether the article is a draft (hidden from production) */
-    draft: z.boolean().default(false),
-  }),
-});
-
-/**
- * Uses Collection
- *
- * Documentation of tools, technologies, and environment used in development workflow.
- *
- * Features:
- * - Three categories (tools, stack, environment)
- * - Items with name, description, and optional URL
- * - Custom order for intentional presentation
- */
-const usesCollection = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/uses' }),
-  schema: z.object({
-    /** Category for grouping */
-    category: z.enum(['tools', 'stack', 'environment']),
-
-    /** List of items in this category */
-    items: z.array(z.object({
-      name: z.string(),
-      description: z.string(),
-      url: z.url().optional(),
-    })),
-
-    /** Sort order within category */
-    order: z.number(),
-  }),
-});
-
-/**
  * Export all collections
  *
  * This object is used by Astro to register all content collections
@@ -151,6 +95,4 @@ const usesCollection = defineCollection({
  */
 export const collections = {
   artefacts: artefactsCollection,
-  writing: writingCollection,
-  uses: usesCollection,
 };

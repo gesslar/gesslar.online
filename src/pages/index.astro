@@ -1,67 +1,24 @@
 ---
-/**
- * Home Page
- *
- * Case-study-first portfolio homepage that immediately showcases outcomes
- * rather than generic taglines. Features a hero section with featured artefact snapshots,
- * testimonials, and clear calls-to-action.
- *
- * Design Philosophy:
- * - Lead with tangible results and case studies
- * - Document decision-making process transparently
- * - Demonstrate value through real artefact outcomes
- * - Provide multiple entry points
- *
- * Sections:
- * 1. Hero - Value statement with featured artefact snapshots
- * 2. Introduction - Brief personal introduction
- * 3. Thinking - Problems and topics of interest
- * 4. CTA - Call-to-action for work opportunities
- *
- * Features:
- * - Featured artefacts showcase (top 2-3)
- * - Structured data for SEO (WebSite and Person)
- * - Responsive grid layout
- * - Multiple CTAs for different user intents
- *
- * Route: /
- *
- * @page
- */
-
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SEO from "../components/SEO.astro";
 import StructuredData from "../components/StructuredData.astro";
-// import { getCollection } from "astro:content";
 import { siteConfig } from "../config";
-
-/**
- * Queries and filters featured artefacts for hero section
- *
- * Retrieves all artefacts, filters for featured ones, sorts by custom order
- * (if specified), and limits to top 2 for the hero snapshots.
- */
-// const allArtefacts = await getCollection("artefacts");
-// const featuredArtefacts = allArtefacts
-//   .filter((artefact) => artefact.data.featured === true)
-//   .sort((a, b) => (a.data.order || 999) - (b.data.order || 999))
-//   .slice(0, 2);
-
-/**
- * Case snapshots for hero display
- *
- * Takes up to 3 featured artefacts to showcase in the hero section,
- * providing immediate evidence.
- */
-// const caseSnapshots = featuredArtefacts.slice(0, 3);
+import { pagesConfig } from "../pages.config";
 ---
 
 <BaseLayout>
+  <SEO
+    slot="head"
+    title={siteConfig.title}
+    noSuffix
+    description={pagesConfig.home.description}
+    type="website"
+  />
   <!-- Structured Data for Homepage -->
   <StructuredData type="WebSite" />
   <StructuredData type="Person" />
 
   <main class="home-page">
-    <!-- CASE-FIRST HERO -->
     <section class="hero">
       <div class="hero-grid">
         <div class="hero-left">
@@ -84,7 +41,6 @@ import { siteConfig } from "../config";
             >
           </div>
         </div>
-        <!-- Left: Value Statement -->
       </div>
     </section>
 
@@ -174,13 +130,6 @@ import { siteConfig } from "../config";
       color: var(--color-text-secondary);
     }
 
-    .hero-sub {
-      font-size: 1.125rem;
-      color: var(--color-text-secondary);
-      margin-bottom: 1.5rem;
-      line-height: 1.6;
-    }
-
     .hero-meta {
       font-size: 0.875rem;
       color: var(--color-text-muted);
@@ -209,74 +158,8 @@ import { siteConfig } from "../config";
       opacity: 0.85;
     }
 
-    .btn-secondary {
-      display: inline-block;
-      padding: 0.75rem 1.5rem;
-      background: transparent;
-      color: var(--color-text);
-      font-weight: 500;
-      font-size: 0.9375rem;
-      text-decoration: none;
-      border: 1px solid var(--color-border);
-      border-radius: 6px;
-      transition: border-color 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--color-text-secondary);
-    }
-
     .hero-right {
       padding-top: 0.5rem;
-    }
-
-    .case-snapshots {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .case-snapshot {
-      display: block;
-      padding: 1.25rem 1.5rem;
-      background: var(--color-bg-secondary);
-      border: 1px solid var(--color-border);
-      border-radius: 8px;
-      text-decoration: none;
-      transition:
-        border-color 0.2s ease,
-        background: 0.2s ease;
-    }
-
-    .case-snapshot:hover {
-      border-color: var(--color-text-muted);
-      background: var(--color-bg-elevated);
-    }
-
-    .case-label {
-      display: block;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-text-muted);
-      margin-bottom: 0.375rem;
-    }
-
-    .case-title {
-      display: block;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--color-text);
-      margin-bottom: 0.5rem;
-      line-height: 1.4;
-    }
-
-    .case-outcome {
-      display: block;
-      font-size: 0.875rem;
-      color: var(--color-text-secondary);
-      line-height: 1.5;
     }
 
     .copy {
@@ -301,19 +184,6 @@ import { siteConfig } from "../config";
         color: var(--color-text);
       }
 
-      .section-header {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        margin-bottom: 2rem;
-      }
-
-      .section-header h2 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-      }
-
       .thinking {
         margin-bottom: 5rem;
       }
@@ -330,31 +200,6 @@ import { siteConfig } from "../config";
         line-height: 1.9;
         color: var(--color-text-secondary);
         max-width: 680px;
-      }
-
-      .cta {
-        padding: 3rem 0;
-        border-top: 1px solid var(--color-border);
-
-        h2 {
-          font-size: 1.5rem;
-          font-weight: 600;
-          margin-bottom: 0.75rem;
-          letter-spacing: -0.01em;
-        }
-
-        p {
-          font-size: 1rem;
-          color: var(--color-text-secondary);
-          margin-bottom: 1.5rem;
-          max-width: 500px;
-          line-height: 1.6;
-        }
-
-        .cta-buttons {
-          display: flex;
-          gap: 1rem;
-        }
       }
     }
 
@@ -396,33 +241,13 @@ import { siteConfig } from "../config";
         flex-direction: column;
       }
 
-      .btn-primary,
-      .btn-secondary {
+      .btn-primary {
         text-align: center;
         width: 100%;
       }
 
-      .case-snapshot {
-        padding: 1rem 1.25rem;
-      }
-
       .introduction {
         font-size: 1rem;
-      }
-
-      .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-      }
-
-      .cta-buttons {
-        flex-direction: column;
-      }
-
-      .cta-buttons .btn-primary,
-      .cta-buttons .btn-secondary {
-        width: 100%;
       }
     }
   </style>
