@@ -11,6 +11,7 @@ import {
   calculateReadingTime,
   formatReadingTime,
 } from "../../utils/readingTime";
+import { plainProse, renderProse } from "../../utils/prose";
 
 /**
  * Generates static paths for all artefact entries
@@ -89,7 +90,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     data={{
       title,
       description,
-      problem,
+      problem: plainProse(problem),
       tools,
       year,
     }}
@@ -135,7 +136,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
         <h2>Problem</h2>
         {frustration != null && <Gauge value={frustration} invert />}
       </div>
-      <p>{problem}</p>
+      <div class="section-prose" set:html={renderProse(problem)} />
     </section>
 
     <!-- Outcome Section -->
@@ -144,7 +145,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
         <h2>Outcome</h2>
         {satisfaction != null && <Gauge value={satisfaction} />}
       </div>
-      <p>{outcome}</p>
+      <div class="section-prose" set:html={renderProse(outcome)} />
     </section>
 
     <!-- Domains Section -->
@@ -294,7 +295,8 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       margin-bottom: 0;
     }
 
-    .case-study-section p {
+    /* Rendered from Markdown, so its elements carry no scope class */
+    .section-prose :global(p) {
       font-size: 1.125rem;
       line-height: 1.7;
       color: var(--color-text-secondary);
@@ -357,7 +359,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
         font-size: 1.5rem;
       }
 
-      .case-study-section p {
+      .section-prose :global(p) {
         font-size: 1rem;
       }
     }
