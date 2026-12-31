@@ -61,3 +61,6 @@ coverage/
 .settings/
 *.sublime-project
 *.sublime-workspace
+
+# written by public/cron/grievances.mjs
+public/data/grievances.json
