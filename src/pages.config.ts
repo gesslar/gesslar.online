@@ -79,6 +79,16 @@ export const pagesConfig = {
   },
 
   /**
+   * Grievances page (/grievances)
+   */
+  grievances: {
+    title: "Grievances",
+    description: "Pull requests and issues I have filed in other people's repositories.",
+    heading: "Grievances",
+    intro: "Every one of these is a grievance I took up with someone else's project: pull requests that landed, ones still waiting, and issues I opened.",
+  },
+
+  /**
    * Why page (/why)
    */
   why: {

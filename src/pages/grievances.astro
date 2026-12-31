@@ -1,0 +1,239 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SEO from "../components/SEO.astro";
+import { pagesConfig } from "../pages.config";
+---
+
+<BaseLayout>
+  <SEO
+    slot="head"
+    title={pagesConfig.grievances.title}
+    description={pagesConfig.grievances.description}
+    type="website"
+  />
+
+  <main class="grievances-page" data-grievances>
+    <section class="content">
+      <h1>{pagesConfig.grievances.heading}</h1>
+      <p>{pagesConfig.grievances.intro}</p>
+    </section>
+    <section class="content">
+      <p class="status" data-grievances-status>Counting…</p>
+      <p class="totals" data-grievances-totals hidden></p>
+      <table data-grievances-table hidden>
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col">Pull requests</th>
+            <th scope="col">Issues</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="as-of" data-grievances-as-of hidden></p>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Fills the page from /data/grievances.json, which a cron job on the web
+     * server rewrites every ten minutes (public/cron/grievances.mjs).
+     *
+     * The last good copy is kept in localStorage: it is used as-is while it is
+     * fresh, and as a fallback when the file cannot be fetched.
+     */
+    interface Project {
+      repo: string;
+      merged: number;
+      pending: number;
+      issues: number;
+    }
+
+    interface Grievances {
+      generatedAt: string;
+      author: string;
+      totals: { merged: number; pending: number; issues: number };
+      projects: Project[];
+    }
+
+    const DATA_URL = "/data/grievances.json";
+    const CACHE_KEY = "gesslar.online.cache.grievances";
+    const CACHE_TTL_MS = 5 * 60 * 1000;
+
+    function readCache(ttlMs: number): Grievances | null {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+
+        if (!raw) return null;
+
+        const { timestamp, data } = JSON.parse(raw);
+
+        return Date.now() - timestamp > ttlMs ? null : data;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeCache(data: Grievances) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data }));
+      } catch {
+        // Storage can be full or switched off; the page works without it.
+      }
+    }
+
+    async function load(): Promise<Grievances | null> {
+      const fresh = readCache(CACHE_TTL_MS);
+
+      if (fresh) return fresh;
+
+      try {
+        const response = await fetch(DATA_URL, { cache: "no-cache" });
+
+        if (!response.ok) throw new Error(String(response.status));
+
+        const data: Grievances = await response.json();
+
+        writeCache(data);
+
+        return data;
+      } catch {
+        return readCache(Infinity);
+      }
+    }
+
+    function pullRequests(merged: number, pending: number) {
+      return pending > 0 ? `${merged} (${pending} pending)` : String(merged);
+    }
+
+    function link(text: string, href: string) {
+      const a = document.createElement("a");
+
+      a.textContent = text;
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      return a;
+    }
+
+    function cell(content: Node) {
+      const td = document.createElement("td");
+
+      td.append(content);
+
+      return td;
+    }
+
+    function row(project: Project, author: string) {
+      const tr = document.createElement("tr");
+      const repo = `https://github.com/${project.repo}`;
+      const by = encodeURIComponent(`author:${author}`);
+
+      tr.append(
+        cell(link(project.repo, repo)),
+        cell(link(pullRequests(project.merged, project.pending), `${repo}/pulls?q=is%3Apr+${by}`)),
+        cell(link(String(project.issues), `${repo}/issues?q=is%3Aissue+${by}`)),
+      );
+
+      return tr;
+    }
+
+    async function show() {
+      const page = document.querySelector<HTMLElement>("[data-grievances]");
+
+      if (!page) return;
+
+      const status = page.querySelector<HTMLElement>("[data-grievances-status]")!;
+      const totals = page.querySelector<HTMLElement>("[data-grievances-totals]")!;
+      const table = page.querySelector<HTMLTableElement>("[data-grievances-table]")!;
+      const asOf = page.querySelector<HTMLElement>("[data-grievances-as-of]")!;
+      const data = await load();
+
+      if (!data) {
+        status.textContent = "The count is being redone. Try again in a few minutes.";
+
+        return;
+      }
+
+      const { merged, pending, issues } = data.totals;
+
+      totals.textContent =
+        `Pull requests: ${pullRequests(merged, pending)}. Issues: ${issues}. ` +
+        `Projects: ${data.projects.length}.`;
+      table.tBodies[0].replaceChildren(...data.projects.map(project => row(project, data.author)));
+      asOf.textContent = `Counted ${new Date(data.generatedAt).toLocaleString()}.`;
+
+      status.hidden = true;
+      totals.hidden = false;
+      table.hidden = false;
+      asOf.hidden = false;
+    }
+
+    document.addEventListener("astro:page-load", show);
+  </script>
+
+  <style>
+    .grievances-page {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 8rem;
+
+      .content {
+        font-size: 1rem;
+        color: var(--color-text-muted);
+        line-height: 1.6;
+
+        h1 {
+          font-size: 1.125rem;
+          font-weight: 500;
+          color: var(--color-text-muted);
+          margin-bottom: 1.5rem;
+          letter-spacing: 0.01em;
+        }
+
+        .totals {
+          margin-top: 1.5rem;
+          color: var(--color-text);
+        }
+
+        .as-of {
+          font-size: 0.875rem;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin: 1.5rem 0;
+          font-variant-numeric: tabular-nums;
+
+          th,
+          td {
+            padding: 0.4rem 0.75rem 0.4rem 0;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+          }
+
+          th {
+            font-weight: 500;
+          }
+
+          th:not(:first-child),
+          td:not(:first-child) {
+            white-space: nowrap;
+          }
+
+          td:first-child {
+            overflow-wrap: anywhere;
+          }
+        }
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grievances-page {
+        padding: 4rem 1rem 6rem;
+      }
+    }
+  </style>
+</BaseLayout>
