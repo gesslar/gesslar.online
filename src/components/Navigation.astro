@@ -2,9 +2,9 @@
 /**
  * Navigation Component
  *
- * Main site navigation with responsive behavior and theme toggle. Features centered
- * navigation on desktop and horizontal scrolling on mobile. The theme toggle is fixed
- * at the right edge with a gradient fade effect.
+ * Main site navigation with responsive behavior, search and theme toggle. Features
+ * centered navigation on desktop and horizontal scrolling on mobile. The search button
+ * and theme toggle are fixed at the right edge with a gradient fade effect.
  *
  * Navigation items are configured in src/config.ts and automatically include a "Home"
  * link at the beginning. Active page highlighting is handled both server-side and
@@ -19,6 +19,7 @@
  */
 import { siteConfig } from "../config";
 import ThemeToggle from "./ThemeToggle.astro";
+import Search from "./Search.astro";
 
 const currentPath = Astro.url.pathname;
 
@@ -70,6 +71,7 @@ const isActive = (href: string) => {
     </ul>
   </div>
   <div class="nav-end">
+    <Search />
     <ThemeToggle />
   </div>
 </nav>

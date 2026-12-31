@@ -1,0 +1,427 @@
+---
+/**
+ * Search Component
+ *
+ * A button that opens a search dialog over the site's Pagefind index. Starlight
+ * builds that index with the site, into /pagefind, from every page whose
+ * layout marks its content with data-pagefind-body.
+ *
+ * Features:
+ * - Loads Pagefind on first open, so pages that never search never fetch it
+ * - Opens with the button, Ctrl+K (Cmd+K on a Mac), or /
+ * - Arrow keys move through the results, Enter opens the first one
+ * - Closes on Escape, on a click outside the panel, and on navigation
+ *
+ * The index comes from a build. `astro dev` serves the last build's index (see
+ * pagefindInDev in astro.config.mjs), and with no build yet the dialog says so.
+ *
+ * @component
+ *
+ * @example
+ * ```astro
+ * <Search />
+ * ```
+ */
+---
+
+<button
+  class="search-open"
+  type="button"
+  aria-label="Search"
+  title="Search (Ctrl+K)"
+  data-search-open
+>
+  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"></circle>
+    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</button>
+
+<dialog class="search" aria-label="Search this site" data-search>
+  <div class="search-panel">
+    <div class="search-field" role="search">
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        class="search-input"
+        type="text"
+        inputmode="search"
+        placeholder="Search"
+        aria-label="Search"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        autofocus
+        data-search-input
+      />
+      <button class="search-close" type="button" aria-label="Close search" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" aria-live="polite" data-search-status hidden></p>
+    <ol class="search-results" data-search-results></ol>
+  </div>
+</dialog>
+
+<script>
+  interface PagefindResultData {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+  }
+
+  interface PagefindResult {
+    data: () => Promise<PagefindResultData>;
+  }
+
+  interface Pagefind {
+    init: () => Promise<void>;
+    debouncedSearch: (
+      term: string,
+      options?: Record<string, unknown>,
+      debounceMs?: number,
+    ) => Promise<{ results: PagefindResult[] } | null>;
+  }
+
+  /** How many results the list shows; the status line gives the full count. */
+  const LIMIT = 12;
+
+  /** Milliseconds of quiet typing before a search runs. */
+  const DEBOUNCE = 150;
+
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const pagefindUrl = `${base}/pagefind/pagefind.js`;
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-search]");
+  const input = document.querySelector<HTMLInputElement>("[data-search-input]");
+  const status = document.querySelector<HTMLElement>("[data-search-status]");
+  const list = document.querySelector<HTMLElement>("[data-search-results]");
+
+  let pagefind: Promise<Pagefind> | undefined;
+  let failed = false;
+
+  /**
+   * Loads Pagefind once and keeps it. A failed load is kept too, until the
+   * dialog next opens, so typing does not repeat a request that just failed.
+   */
+  const loadPagefind = (): Promise<Pagefind> => {
+    pagefind ??= import(/* @vite-ignore */ pagefindUrl)
+      .then(async (module: Pagefind) => {
+        await module.init();
+
+        return module;
+      })
+      .catch((error: unknown) => {
+        failed = true;
+        throw error;
+      });
+
+    return pagefind;
+  };
+
+  const say = (message: string) => {
+    if (!status) return;
+
+    status.textContent = message;
+    status.hidden = message === "";
+  };
+
+  const resultLinks = (): HTMLAnchorElement[] =>
+    Array.from(list?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
+
+  const show = (results: PagefindResultData[]) => {
+    list?.replaceChildren(
+      ...results.map((result) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        const title = document.createElement("span");
+        const excerpt = document.createElement("span");
+
+        link.className = "search-result";
+        link.href = result.url;
+        title.className = "search-result-title";
+        title.textContent = result.meta.title ?? result.url;
+        excerpt.className = "search-result-excerpt";
+        // Pagefind escapes the page text and adds only its own <mark> tags.
+        excerpt.innerHTML = result.excerpt;
+        link.append(title, excerpt);
+        item.append(link);
+
+        return item;
+      }),
+    );
+  };
+
+  const search = async (term: string) => {
+    if (term.trim() === "") {
+      list?.replaceChildren();
+      say("");
+
+      return;
+    }
+
+    try {
+      const engine = await loadPagefind();
+      const found = await engine.debouncedSearch(term, {}, DEBOUNCE);
+
+      // null means a newer search replaced this one while it waited.
+      if (found === null) return;
+
+      const results = await Promise.all(
+        found.results.slice(0, LIMIT).map((result) => result.data()),
+      );
+
+      if (input?.value !== term) return;
+
+      const total = found.results.length;
+
+      show(results);
+      say(
+        total === 0
+          ? `Nothing found for “${term}”.`
+          : total > LIMIT
+            ? `First ${LIMIT} of ${total} results.`
+            : `${total} ${total === 1 ? "result" : "results"}.`,
+      );
+    } catch {
+      list?.replaceChildren();
+      say(
+        import.meta.env.DEV
+          ? "No search index yet. Run npm run build once, then open search again."
+          : "Search could not load. Try again in a moment.",
+      );
+    }
+  };
+
+  const open = () => {
+    if (!dialog || dialog.open) return;
+
+    if (failed) {
+      pagefind = undefined;
+      failed = false;
+    }
+
+    dialog.showModal();
+    input?.select();
+    // Fetch the index while the visitor is still typing.
+    loadPagefind().catch(() => {});
+  };
+
+  const close = () => dialog?.close();
+
+  const isTyping = (target: EventTarget | null) =>
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+
+    if (target.closest("[data-search-open]")) open();
+    // A click on the dialog itself, not its panel, landed on the backdrop.
+    else if (target === dialog || target.closest("[data-search-close]")) close();
+    else if (target.closest(".search-result")) close();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const shortcut =
+      (event.key === "k" && (event.ctrlKey || event.metaKey)) ||
+      (event.key === "/" && !isTyping(event.target));
+
+    if (!shortcut) return;
+
+    event.preventDefault();
+    open();
+  });
+
+  input?.addEventListener("input", () => void search(input.value));
+
+  dialog?.addEventListener("keydown", (event) => {
+    const links = resultLinks();
+    const at = links.indexOf(document.activeElement as HTMLAnchorElement);
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      links[Math.min(at + 1, links.length - 1)]?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (at <= 0) input?.focus();
+      else links[at - 1]?.focus();
+    } else if (event.key === "Enter" && event.target === input) {
+      event.preventDefault();
+      links[0]?.click();
+    }
+  });
+
+  // The header persists across View Transitions, and the dialog with it.
+  document.addEventListener("astro:after-swap", close);
+</script>
+
+<style>
+  .search-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: color var(--transition-fast), background var(--transition-fast);
+    flex-shrink: 0;
+  }
+
+  .search-open:hover {
+    color: var(--color-text);
+    background: var(--color-bg-secondary);
+  }
+
+  .search-open:focus-visible,
+  .search-close:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .search {
+    width: min(40rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: none;
+    margin: 12vh auto auto;
+    padding: 0;
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .search::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+  }
+
+  .search-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: 76vh;
+  }
+
+  .search-field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    color: var(--color-text-muted);
+  }
+
+  .search-field .icon {
+    flex-shrink: 0;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-sm) 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--font-size-lg);
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .search-close {
+    flex-shrink: 0;
+    padding: 0.125rem 0.375rem;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .search-close:hover {
+    color: var(--color-text);
+    border-color: var(--color-text-muted);
+  }
+
+  .search-status {
+    margin: 0;
+    padding: var(--space-sm) var(--space-md);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-normal);
+  }
+
+  .search-results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* The results are built in the browser, so they carry no scope class. */
+  .search-results :global(li) {
+    margin: 0;
+  }
+
+  .search-results :global(.search-result) {
+    display: block;
+    padding: 0.75rem var(--space-md);
+    border-top: 1px solid var(--color-border-subtle);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: background var(--transition-fast);
+  }
+
+  .search-results :global(.search-result:hover),
+  .search-results :global(.search-result:focus-visible) {
+    background: var(--color-bg-secondary);
+    outline: none;
+    box-shadow: inset 2px 0 0 var(--color-accent);
+  }
+
+  .search-results :global(.search-result-title) {
+    display: block;
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .search-results :global(.search-result-excerpt) {
+    display: block;
+    margin-top: var(--space-xs);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+  }
+
+  .search-results :global(mark) {
+    background: var(--color-accent-muted);
+    color: var(--color-text);
+    border-radius: 2px;
+    padding: 0 0.125rem;
+  }
+
+  @media (max-width: 768px) {
+    .search {
+      margin-top: 1rem;
+    }
+
+    .search-panel {
+      max-height: calc(100dvh - 2rem);
+    }
+  }
+</style>

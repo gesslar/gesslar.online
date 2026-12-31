@@ -25,6 +25,9 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import icon from 'astro-icon';
+import { createReadStream, statSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 /**
  * Load environment variables from .env file
@@ -33,6 +36,50 @@ import icon from 'astro-icon';
  * Falls back to 'production' if NODE_ENV is not set.
  */
 const { SITE_URL } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
+
+/**
+ * Where a build leaves the search index
+ */
+const pagefindDir = fileURLToPath(new URL('./dist/pagefind/', import.meta.url));
+
+/**
+ * Content types of the index's files. Everything else in the index is binary.
+ */
+const pagefindTypes = {
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+};
+
+/**
+ * Serves the last build's search index under `astro dev`
+ *
+ * Starlight builds the Pagefind index only in `astro build`, so the dev server
+ * has nothing at /pagefind. This hands it the index the last build left in
+ * dist, which makes search work in dev against the pages as they were built.
+ * With no build yet, the request falls through and the search dialog says so.
+ *
+ * @returns {import('vite').Plugin} The Vite plugin
+ */
+const pagefindInDev = () => ({
+  name: 'pagefind-in-dev',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use('/pagefind', (req, res, next) => {
+      const { pathname } = new URL(req.url ?? '/', 'http://localhost');
+      const file = join(pagefindDir, decodeURIComponent(pathname));
+      const isFile =
+        file.startsWith(pagefindDir) &&
+        statSync(file, { throwIfNoEntry: false })?.isFile();
+
+      if (!isFile) return next();
+
+      res.setHeader('Content-Type', pagefindTypes[extname(file)] ?? 'application/octet-stream');
+      res.setHeader('Cache-Control', 'no-store');
+      createReadStream(file).pipe(res);
+    });
+  },
+});
 
 /**
  * Astro configuration object
@@ -79,6 +126,15 @@ export default defineConfig({
     mdx(),
     sitemap(),
   ],
+
+  /**
+   * Vite plugins
+   *
+   * - pagefindInDev: lets search work under `astro dev`, from the last build
+   */
+  vite: {
+    plugins: [pagefindInDev()],
+  },
 
   /**
    * Site URL
