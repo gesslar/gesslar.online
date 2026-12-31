@@ -13,6 +13,8 @@ jobs:
     uses: gesslar/Maint/.github/workflows/ReleaseStarlight.yaml@main
     with:
       docs_directory: "."
+      # Written on the server by cron/grievances.mjs, so a deploy must leave it.
+      rsync_exclude: /data/grievances.json
     secrets:
       SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
       SFTP_SERVER: ${{ secrets.SFTP_SERVER }}
