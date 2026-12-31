@@ -50,6 +50,15 @@ const ENTITIES: [RegExp, string][] = [
 ];
 
 /**
+ * An HTML comment, or a tag
+ *
+ * A quoted attribute value is taken whole, so a `>` inside one
+ * (`<span title="a > b">`) does not end the tag early. A `<` in the text
+ * itself never starts a match: micromark has already written it as `&lt;`.
+ */
+const MARKUP = /<!--[\s\S]*?-->|<(?:"[^"]*"|'[^']*'|[^'">])*>/g;
+
+/**
  * Reduces a frontmatter prose field to plain text
  *
  * Renders the field, then drops the tags and keeps the words, so a link
@@ -64,7 +73,7 @@ const ENTITIES: [RegExp, string][] = [
  */
 export function plainProse(text: string): string {
   const words = renderProse(text)
-    .replace(/<[^>]+>/g, "")
+    .replace(MARKUP, "")
     .replace(/\s+/g, " ")
     .trim();
 
