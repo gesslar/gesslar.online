@@ -30,7 +30,14 @@ import { z } from 'astro/zod'
  * - Optional custom order for manual curation
  */
 const artefactsCollection = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/artefacts' }),
+  loader: glob({
+    pattern: '**/*.mdx',
+    base: './src/content/artefacts',
+    // A page's address is its file name in lower case, dots included, so
+    // schema.gesslar.dev.mdx is /artefacts/schema.gesslar.dev. The default
+    // would strip the dots.
+    generateId: ({ entry }) => entry.replace(/\.mdx$/, '').toLowerCase(),
+  }),
   schema: z.object({
     /** Artefact title */
     title: z.string(),
