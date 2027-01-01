@@ -1,0 +1,60 @@
+---
+/**
+ * LiveLinks Component
+ *
+ * Renders its content with every link to an inactive artefact taken out. An
+ * artefact with `active: false` has no page, so a link to it would lead to a
+ * 404. The link's text stays, and the anchor around it goes.
+ *
+ * Works on the rendered HTML, so it covers prose from frontmatter and an MDX
+ * body alike.
+ *
+ * @component
+ *
+ * @example
+ * ```astro
+ * <LiveLinks>
+ *   <Content />
+ * </LiveLinks>
+ * ```
+ */
+
+import { getCollection } from "astro:content";
+
+/**
+ * IDs of the artefacts that have no page
+ */
+const inactiveIds = new Set(
+  (await getCollection("artefacts", ({ data }) => !data.active)).map((a) => a.id),
+);
+
+/**
+ * An anchor: its attributes, then its content
+ *
+ * A quoted attribute value is taken whole, so a `>` inside one does not end
+ * the opening tag early.
+ */
+const ANCHOR = /<a(?=[\s>])((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?)<\/a>/g;
+
+/** The address in an anchor's attributes */
+const HREF = /\shref=(?:"([^"]*)"|'([^']*)')/;
+
+/** The address of an artefact page, with its ID */
+const ARTEFACT = /^\/artefacts\/([^/?#]+)\/?(?:[?#].*)?$/;
+
+const html = inactiveIds.size
+  ? (await Astro.slots.render("default")).replace(
+      ANCHOR,
+      (anchor: string, attributes: string, content: string) => {
+        const address = HREF.exec(attributes);
+        const artefact = ARTEFACT.exec(address?.[1] ?? address?.[2] ?? "");
+
+        return artefact && inactiveIds.has(artefact[1].toLowerCase())
+          ? content
+          : anchor;
+      },
+    )
+  : await Astro.slots.render("default");
+---
+
+<Fragment set:html={html} />

@@ -76,6 +76,9 @@ const artefactsCollection = defineCollection({
     /** Whether to feature on homepage */
     featured: z.boolean().default(false),
 
+    /** Whether the artefact is on the site; false leaves out its card and its page */
+    active: z.boolean().default(true),
+
     /** Artefact status */
     status: z.enum(['completed', 'ongoing', 'archived']).default('completed'),
 
