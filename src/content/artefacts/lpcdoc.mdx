@@ -8,16 +8,23 @@ urls:
     icon: github
 
 description: >
-  A documentation format for LPC doc comments.
+  A documentation format for LPC docblock comments similar to JSDoc.
 
 problem: >
+  This is not so much a problem to have solved, but rather a nice to have. I
+  wanted a place to house the specifications for LPCDoc that can be   serve as
+  a reference. The syntax is ever-evolving because [john](https://github.com/jlchmura/lpc-language-server/)
+  and I do a fairly terrible job of just letting it sit and stew. We're always
+  finding new ways to express documentation via LPCDoc.
 
 outcome: >
-  LPCDoc is a spec for annotating LPC (Lars Pensjö C) source with structured
-  doc comments: a `/**` block placed right before the thing it describes, with
-  tags such as `@param`, `@returns`, `@example`, `@throws`, `@errors` and @deprecated.
-  It lives on [spec.gesslar.dev](https://spec.gesslar.dev/lpcdoc/) beside my other specs, with pages for the tags,
-  the types and examples.
+  LPCDoc is a spec for annotating LPC source code with structured doc
+  comments: a `/**` block placed right before the thing it describes, with
+  tags such as `@param`, `@returns`, `@example`, `@throws`, `@errors` and
+  `@deprecated`.
+
+  It lives on [spec.gesslar.dev](https://spec.gesslar.dev/lpcdoc/) along with
+  my other published specs, with pages for the tags, the types, and examples.
 
 frustration: 10
 satisfaction: 100
@@ -34,6 +41,7 @@ tools:
 
 relatedArtefacts:
   - lpc-language-tmgrammar-hl
+  - lpml
 
 featured: false
 ---
