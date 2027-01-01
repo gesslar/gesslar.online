@@ -14,15 +14,15 @@ import {
 import { plainProse, renderProse } from "../../utils/prose";
 
 /**
- * Generates static paths for all artefact entries
+ * Generates static paths for the active artefact entries
  *
- * Queries the artefacts content collection and creates a route for each entry
- * using the entry ID as the slug parameter.
+ * Queries the artefacts content collection and creates a route for each
+ * active entry using the entry ID as the slug parameter.
  *
  * @returns Array of path objects with params
  */
 export async function getStaticPaths() {
-  const artefacts = await getCollection("artefacts");
+  const artefacts = await getCollection("artefacts", ({ data }) => data.active);
   return artefacts.map((artefact) => ({
     params: { slug: artefact.id },
   }));
@@ -37,7 +37,7 @@ const { slug } = Astro.params;
  */
 const artefact = await getEntry("artefacts", slug!);
 
-if (!artefact) {
+if (!artefact || !artefact.data.active) {
   return Astro.redirect("/404");
 }
 
@@ -58,6 +58,18 @@ const {
   status,
   relatedArtefacts,
 } = artefact.data;
+
+/**
+ * Related artefacts that have a page to link to
+ *
+ * An inactive artefact has no page, so its link is left out.
+ */
+const inactiveIds = new Set(
+  (await getCollection("artefacts", ({ data }) => !data.active)).map((a) => a.id),
+);
+const relatedLinks = (relatedArtefacts ?? []).filter(
+  (rp) => !inactiveIds.has(rp.toLowerCase()),
+);
 
 // Status display configuration
 const statusConfig = {
@@ -172,11 +184,11 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
 
     <!-- Related Artefacts Section -->
     {
-      relatedArtefacts && relatedArtefacts.length > 0 && (
+      relatedLinks.length > 0 && (
         <section class="case-study-section" data-pagefind-ignore>
           <h2>Related Artefacts</h2>
           <div class="tech-stack-list">
-            {relatedArtefacts.map((rp) => (
+            {relatedLinks.map((rp) => (
               <a href={`/artefacts/${rp.toLowerCase()}`} class="tech-tag tech-tag--related">{rp}</a>
             ))}
           </div>

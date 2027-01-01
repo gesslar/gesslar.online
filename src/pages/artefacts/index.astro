@@ -8,9 +8,9 @@ import { getCollection } from "astro:content";
 import { pagesConfig } from "../../pages.config";
 
 /**
- * Queries all artefacts from the content collection
+ * Queries the active artefacts from the content collection
  */
-const allArtefacts = await getCollection("artefacts");
+const allArtefacts = await getCollection("artefacts", ({ data }) => data.active);
 
 /**
  * Sorts artefacts newest year first
