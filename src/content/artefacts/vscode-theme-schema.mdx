@@ -1,30 +1,60 @@
 ---
 title: vscode-theme-schema
-year: 2025
+year: 2026
 urls:
   - href: https://github.com/gesslar/vscode-theme-schema
     icon: github
+  - href: https://www.npmjs.com/package/@gesslar/vscode-theme-schema
+    icon: simple-icons:npm
 
 description: >
-  Utilities for VS Code extensions to validate theme colors against workbench schema.
+  You can handle the truth, and VS Code will tell it to us. Load the
+  workbench colour schema from the editor itself and validate a theme's
+  colours against it.
 
 problem: >
+  VS Code knows every colour property a theme is allowed to set. It knows
+  which ones need an alpha channel, which ones are deprecated, and what each
+  one is for. It just likes to gatekeep them behind existing inside VS Code,
+  at `vscode://schemas/workbench-colors`. So if you're writing theme tooling
+  and want to tell somebody that `edgyMemelord` is not a real theme property,
+  you can keep your own list and watch it go stale with every release, or you
+  can ask the one party who actually knows.
 
 outcome: >
-  "@gesslar/vscode-theme-schema provides utilities for loading the VS Code
-  workbench color schema, resolving schema references, normalizing entries,
-  deriving metadata (alphaRequired, sample), and validating user color values.
-  It's designed for VS Code extension host environments needing color schema
-  validation."
+  So I ask. `VSCodeSchema` loads the workbench colour schema straight from the
+  extension host, resolves its `$ref`s, and hands back a `Map` of every
+  property, with a couple of things worked out for you: whether a property
+  requires alpha, and a sample value that would be accepted.
 
-frustration: 0
-satisfaction: 0
+  `Validator` takes that map and somebody's colours and gives a verdict per
+  property: valid, warn or invalid. Unknown properties are invalid, deprecated
+  ones get a warning, and values have to match what the schema allows.
 
-domains: []
+  `JsonSource` parses JSON or JSONC and maps every dotted path to its line and
+  column, so that "this one is wrong" can come with "and it's right here".
 
-tools: []
+  It's what powers the workbench colour diagnostics in sassy-but-gui.
 
-relatedArtefacts: []
+  This will continue to exist until [I get my Christmas present](https://github.com/microsoft/vscode/issues/263108).
+
+frustration: 75
+satisfaction: 75
+
+domains:
+  - VS Code
+  - theming
+
+tools:
+  - JavaScript
+  - Node.js
+  - toolkit
+  - uglier
+
+relatedArtefacts:
+  - toolkit
+  - uglier
+  - sassy-but-gui
 
 featured: false
 ---

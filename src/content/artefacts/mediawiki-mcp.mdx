@@ -4,27 +4,48 @@ year: 2025
 urls:
   - href: https://github.com/gesslar/mediawiki-mcp
     icon: github
+  - href: https://www.npmjs.com/package/@gesslar/mediawiki-mcp
+    icon: simple-icons:npm
 
 description: >
-  MCP server for integrating with MediaWiki.
+  An MCP server that lets an AI assistant read, search, create, edit and
+  delete articles on a MediaWiki.
 
 problem: >
+  There's a wiki, and my little robot buddy couldn't see it. So it was either
+  me copying pages out, pasting them in, and carrying the edits back by hand
+  like some kind of wiki sherpa, or giving it a door of its own.
 
 outcome: >
-  A Model Context Protocol server that integrates AI assistants with MediaWiki
-  instances, enabling them to read and interact with wiki content. It provides
-  a bridge between AI assistants and wiki systems, allowing natural language
-  interactions with wiki data through the MCP protocol while maintaining
-  compatibility with various AI tools and MCP-compatible clients.
+  A Model Context Protocol server that speaks stdio on one side and MediaWiki
+  on the other, with [Wikid](/artefacts/wikid) doing the authentication. Three
+  environment variables and an `npx` and it's running!
 
-frustration: 0
-satisfaction: 0
+  It exposes six tools: create an article, edit one, delete one, get one,
+  list its sections, and search. Edits can replace, append or prepend, on the
+  whole page or on a single section, which keeps request bodies small. That
+  matters when the wiki sits behind a firewall that gets upset about big
+  POSTs.
 
-domains: []
+  It authenticates everything, reads included, so it works on wikis that make
+  you log in before they'll show you anything.
 
-tools: []
+frustration: 10
+satisfaction: 90
 
-relatedArtefacts: []
+domains:
+  - MCP
+  - Documentation
+
+tools:
+  - JavaScript
+  - Node.js
+  - Wikid
+  - uglier
+
+relatedArtefacts:
+  - Wikid
+  - uglier
 
 featured: false
 ---

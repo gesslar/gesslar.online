@@ -1,29 +1,54 @@
 ---
 title: wrapify
-year: 2024
+year: 2022
 urls:
   - href: https://github.com/gesslar/wrapify
     icon: github
+  - href: https://www.npmjs.com/package/@gesslar/wrapify
+    icon: simple-icons:npm
 
 description: >
-  Lightweight text wrapping utility with hanging indent support.
+  A text wrapping script. Wrap paragraphs to a width, with the indent on the
+  first line or hanging off every line after it.
 
 problem: >
+  Threshold has a medium to hard requirement that all text that a player
+  submits in long form be wrapped. Room descriptions, their own description,
+  mail, board posts, you name it.
+
+  And I need to be able to write JavaScript tools that will convert something
+  someone writes in freehand on a webpage into a multiline text box into a
+  shape a player can paste into the game and not incur the wrath of the gods.
+
+  I also want to do it cheaply and not have to haul in any dependencies.
 
 outcome: >
-  "@gesslar/wrapify provides functions for wrapping multi-paragraph strings
-  with optional hanging indents. It normalizes blank lines between paragraphs,
-  collapses excessive whitespace, and handles empty/null/undefined input
-  gracefully. Available as ESM with CDN support via esm.sh and jsDelivr."
+  Okay, so this is a dependency. But: worth. This is a very straightforward
+  NPM package that takes the text as supplied and wraps it to a specified
+  width via `wrapify()`. To create hanging indents, just use `iwrapify()`.
+
+  You can supply the text alone and rely on the default width, or along with a
+  width you want it to wrap at.
+
+  Each of these functions tidies up the blank lines between paragraphs,
+  collapses runs of whitespace, or gives you back an empty string if you supply
+  nothing at all.
+
+  It began in 2022 as a single file and is now a proper ESM package on npm
+  that you can import straight off esm.sh or jsDelivr, which is exactly how
+  [mudpad](/artefacts/mud.gesslar.io) uses it.
 
 frustration: 0
-satisfaction: 0
+satisfaction: 100
 
-domains: []
+domains:
+  - MUD
 
-tools: []
+tools:
+  - JavaScript
 
-relatedArtefacts: []
+relatedArtefacts:
+  - mud.gesslar.io
 
 featured: false
 ---
