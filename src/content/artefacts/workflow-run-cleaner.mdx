@@ -1,29 +1,44 @@
 ---
 title: workflow-run-cleaner
-year: 2023
+year: 2024
 urls:
   - href: https://github.com/gesslar/workflow-run-cleaner
     icon: github
 
 description: >
-  GitHub Action to clean up old workflow runs from repositories.
+  A GitHub Action that sweeps old workflow runs out of your repositories, on
+  a schedule, so the Actions tab stays readable.
 
 problem: >
+  Every push, every PR, every scheduled job and every Dependabot nudge leaves
+  a workflow run behind. Multiply that by a lot of repos and the Actions tab
+  turns into an archaeological dig. GitHub will happily let you delete them.
+  One at a time. By clicking.
 
 outcome: >
-  A GitHub Action that cleans up old workflow runs from specified repositories
-  with configurable retention policies. It supports including/excluding
-  specific repositories, setting custom day thresholds, and debug mode for
-  logging.
+  An action you put on a schedule. It deletes workflow runs older than a
+  number of days, seven unless you say otherwise, across every repository the
+  token can reach. You can name the repos to include, name the ones to leave
+  alone, and turn on debug logging if you want to watch it work.
 
-frustration: 0
-satisfaction: 0
+  It began as a shell script and was JavaScript by the end of the same day.
+  Maint wraps it as a reusable workflow.
 
-domains: []
+frustration: 20
+satisfaction: 90
 
-tools: []
+domains:
+  - GitHub
+  - Automation
 
-relatedArtefacts: []
+tools:
+  - JavaScript
+  - uglier
+
+relatedArtefacts:
+  - Maint
+  - uglier
+  - dependabot-auto-merge
 
 featured: false
 ---

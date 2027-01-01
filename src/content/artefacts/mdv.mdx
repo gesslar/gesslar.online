@@ -12,20 +12,51 @@ description: >
   people.
 
 problem: >
+  WHY are there NO FUCKING MARKDOWN READERS!? I just want to read a markdown
+  file without having to fire up an Electron integrated development
+  environment, or a browser markdown website, or any number of other things
+  seemingly designed to nerd-gate the crap out of this type of document. We
+  have PDF readers, we have readers for all sorts of document types. What if
+  I want to maintain documents in markdown and need to share them with the CTO?
+  Does the CTO have to know how to read markdown? Do I have to strip all of
+  the markdown from my document and then send it, re-formatted? Do I just not
+  use a super convenient format? All of the bots write in markdown. Have you
+  SEEN markdown? It's really messy looking. Ughghhghhgh....
+
+  *breathe*
+
+  You've got this.
 
 outcome: >
-  A fast, minimal desktop Markdown viewer built with Qt 6 and C++, for
-  Windows, Linux and macOS. md4c renders CommonMark and GitHub-flavoured
-  Markdown, and KSyntaxHighlighting colours fenced code blocks from the active
-  theme. It stays offline: local images show, remote ones are never fetched.
-  Documents open in tabs and splits, reload by themselves when the file
-  changes on disk, and come with an outline panel, find, front matter shown as
-  a properties panel, and swappable content themes you can author yourself.
+  I experimented with several ways to write a markdown viewer. The stated goal
+  has always had two halves: 1. Reading markdown should just be like reading a
+  webpage. 2. You should be able to forward a markdown to anybody and anybody
+  can read it, because #1.
 
-frustration: 0
-satisfaction: 0
+  I finally landed on a Qt application, because I used to write Qt apps. Like,
+  20 years ago. Turns out, it's not like riding a bike. But here we are with
+  one of my favourite apps I have ever written.
 
-domains: []
+  mdv is a fast, minimal desktop Markdown viewer built with Qt 6 and C++,
+  for Windows, Linux and macOS.
+
+  md4c renders CommonMark and GitHub-flavoured Markdown, and
+  KSyntaxHighlighting colours fenced code blocks from the active theme (and you
+  can bring in your own syntax highlighting languages! *ahem: lpc, lpml*).
+
+  It stays offline: local images show, remote ones are never fetched. Documents
+  open in tabs and splits, reload by themselves when the file changes on disk,
+  and come with an outline panel, find, front matter shown as a properties
+  panel, and swappable content themes you can author yourself.
+
+  Here's how you use it: open a markdown file and read it.
+
+frustration: 100
+satisfaction: 100
+
+domains:
+  - Document Viewer
+  - Documentation
 
 tools:
   - C++
@@ -36,3 +67,14 @@ relatedArtefacts: []
 
 featured: false
 ---
+
+### Addendum
+
+I have an absurd amount of CI/CD for the probably two to, well, two people who
+use this app (myself included). But it's there. You can use it if you want to.
+You don't have to. There are alternatives. Well, alternative. I found *one*
+other app after I decided that I wanted to put it on the Windows store.
+
+Or you can just look at it in VS Code if you want to like everybody else. I
+won't be doing that. I will opt into preserving my very considerable supply
+of sanity.

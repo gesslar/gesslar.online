@@ -1,31 +1,62 @@
 ---
 title: muddlit
-year: 2025
+year: 2024
 urls:
   - href: https://github.com/gesslar/muddlit
     icon: github
+  - href: https://open-vsx.org/extension/gesslar/muddlit
+    icon: extensions
+  - href: https://marketplace.visualstudio.com/items?itemName=gesslar.muddlit
+    icon: extensions
 
 description: >
-  A VS Code extension for users of muddler CLI.
+  A VS Code extension for users of muddy. Build your Mudlet packages from the
+  command palette.
 
 problem: >
+  I write Mudlet packages in VS Code and I build them with [muddy](/artefacts/muddy).
+  That's a terminal, a command, and remembering that I left watch mode running
+  in one of them somewhere. I wanted it in the command palette, where I'm
+  already typing.
 
 outcome: >
-  Muddlit simplifies Mudlet package compilation within VS Code by providing a
-  user-friendly interface to the muddler build system. It offers commands for
-  building, watching, generating projects, and downloading muddler, all
-  accessible through the command palette. The extension integrates seamlessly
-  with existing muddler workflows and can optionally use muddy as a fallback
-  via pnpx.
+  A VS Code extension that exposes four commands: build, build in watch mode,
+  stop watch mode, and generate a new muddy project. It runs muddy through
+  `npx`, so there's nothing to install first.
 
-frustration: 0
-satisfaction: 0
+  It's a thin wrapper, but I don't care. I like it. You'd like it, too, if
+  you were writing extensions for Mudlet. And probably knew what Mudlet was.
+  And what it was for. Or what extensions for Mudlet did. Or ostensibly even
+  what VS Code is. I don't want to presume.
 
-domains: []
+  This project started out as a front end for muddler, which is where the name
+  comes from, and moved over to muddy once muddy could do the job.
 
-tools: []
+frustration: 10
+satisfaction: 80
 
-relatedArtefacts: []
+domains:
+  - MUD
+  - Mudlet
+
+tools:
+  - JavaScript
+  - Node.js
+  - muddy
+  - uglier
+  - toolkit
+
+relatedArtefacts:
+  - muddy
+  - uglier
+  - toolkit
 
 featured: false
 ---
+
+### Disclosure
+
+Don't tell anybody, but if I'm being honest. I still just use the CLI. I wrote
+this because I thought it would be nice to have. And it is, only I don't really
+need it. I'm pretty skilled at using my terminal while also inhabiting an
+editor. But, it's still convenient.

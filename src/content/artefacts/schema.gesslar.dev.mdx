@@ -2,31 +2,59 @@
 title: schema.gesslar.dev
 year: 2025
 urls:
+  - href: https://schema.gesslar.dev
+    icon: home
   - href: https://github.com/gesslar/schema.gesslar.dev
     icon: github
 
 description: >
-  JSON schemas and their documentation website built with Docusaurus.
+  Where my schemas live, so that editors and tools have a URL to point at, and
+  people have a page to read.
 
 problem: >
+  A JSON schema is only as useful as the URL it lives at. I had schemas for
+  muddler's mfile and friends, and for [BeDoc](/artefacts/bedoc)'s actions, and
+  I wanted `$schema` at the top of a file to just work: completion, validation,
+  squigglies, all of it. That means a permanent home on the internet. And if
+  I'm hosting them anyway, I am not hand-writing a documentation page for every
+  property in every schema. I am *incredibly lazy*.
 
 outcome: >
-  A documentation and schema hosting platform built with Docusaurus that
-  provides JSON schemas for build systems like Muddler and documentation
-  generators like BeDoc. It auto-generates documentation from schema files,
-  provides accessible schema URLs for tool integration, and maintains schemas
-  as the single source of truth. The site supports multiple schema categories
-  and includes development tools for schema validation and documentation
-  generation.
+  *Avada Schemata!*
 
-frustration: 0
-satisfaction: 0
+  A small site that serves my schemas at clean, versioned URLs, like
+  `https://schema.gesslar.dev/muddler/v1/mfile.json`, and builds its own
+  documentation pages from those same files. The schema is the source of
+  truth and the docs are whatever the schema says. The two can't drift apart,
+  because only one of them is written by a person (who is presumably the one
+  telling the truth).
 
-domains: []
+  It carries the muddler set (mfile, aliases, triggers, scripts, timers, keys,
+  and buttons), the BeDoc action schema, and an XSD with a written description
+  of Mudlet's `.mpackage` format. Adding a category is a folder of schemas and
+  the pages turn up on their own.
 
-tools: []
+  This pairs excellently with [Negotiator](/artefacts/negotiator)! Which BeDoc
+  does. Unsurprisingly, since Negotiator was born from BeDoc.
 
-relatedArtefacts: []
+frustration: 10
+satisfaction: 100
+
+domains:
+  - Documentation
+
+tools:
+  - Astro
+  - Starlight
+  - JavaScript
+  - HTML
+  - uglier
+
+relatedArtefacts:
+  - BeDoc
+  - Negotiator
+  - uglier
+  - muddy
 
 featured: false
 ---

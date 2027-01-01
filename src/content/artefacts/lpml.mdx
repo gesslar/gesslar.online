@@ -1,6 +1,6 @@
 ---
 title: lpml
-year: 2025
+year: 2026
 urls:
   - href: https://spec.gesslar.dev/lpml/
     icon: home
@@ -13,26 +13,33 @@ description: >
   Decode LPML (LPC Markup Language) to JSON and encode JSON to LPML.
 
 problem: >
+  I wanted to be able to take authored LPML files/data and data and be able to
+  consume it in external projects in JavaScript/Node.js, and reverse JSON
+  back to LPML.
 
 outcome: >
   LPML is a human-friendly data serialization format for MUD configuration
   files. It extends JSON5 with spacey keys (YAML-style unquoted keys),
-  adjacent strings that join, and file includes. The spec lives on
-  spec.gesslar.dev. This package is the JavaScript port of the mudlib's
-  lpml_decode() and lpml_encode() simul_efuns, so a file written by either
-  side reads identically on the other. It works as a library and as an lpml
-  command.
+  adjacent strings that join, and file includes. The spec has a docs page
+  at [spec.gesslar.dev](https://spec.gesslar.dev/lpml/). This package is the
+  JavaScript port of the LPC version of `lpml_decode()` and `lpml_encode()`,
+  so a file written by either side reads identically on the other. It works as
+  a library and as an `lpml` command.
 
-frustration: 0
-satisfaction: 0
+frustration: 10
+satisfaction: 90
 
-domains: []
+domains:
+  - MUD
 
-tools: []
+tools:
+  - JavaScript
+  - Node.js
 
 relatedArtefacts:
   - lpml-extension
   - lpml-language-tmgrammar-hl
+  - lpcdoc
 
 featured: false
 ---

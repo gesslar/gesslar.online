@@ -1,0 +1,105 @@
+---
+title: mud.gesslar.io
+year: 2022
+urls:
+  - href: https://mud.gesslar.io
+    icon: home
+  - href: https://github.com/gesslar/mud.gesslar.io
+    icon: github
+
+description: >
+  MUDtools. One address for the player-facing things I've made: my Mudlet
+  packages, and a handful of little web apps for ThresholdRPG.
+
+problem: >
+  I kept making little web tools for players of
+  [ThresholdRPG](https://www.thresholdrpg.com/), and every one of them got its
+  own repository, its own subdomain, its own stylesheet and its own deploy.
+  Which is adorable right up until you want to change a button, and then you
+  are changing a button in several places, and players are bookmarking several
+  websites to help them play one game.
+
+  And then there are the Mudlet packages. Installing one meant going to GitHub,
+  finding the release, and knowing what to do with an `.mpackage` once you had
+  it. That's a lot to ask of someone who just wants a chat window.
+
+  I wanted one address I could hand to a player, with everything on it.
+
+outcome: >
+  One site. I say "go to mud.gesslar.io" and that's the whole instruction.
+
+  The front page is my Mudlet packages. The list builds itself from GitHub,
+  out of whichever of my repos are tagged as Mudlet packages, so releasing a
+  new one puts it on the page without me touching the site. Every package has
+  a button that copies its install command. Click, paste into Mudlet's command
+  line, hit enter, do the macarena. Packages that are in Mudlet's own
+  repository get an `mpkg install`, and the rest install straight from their
+  latest GitHub release.
+
+  The rest are apps, each of which used to have its own home somewhere else:
+
+  **MUDpad** is an editor that wraps what you've written to 80 columns, plain,
+  indented or hanging, courtesy of [wrapify](/artefacts/wrapify). It will also
+  swap typographic quotes for plain ones and strip diacritics, and it can
+  leave your existing line breaks where they are. It wears
+  [Blackboard](/artefacts/blackboard-themepack), because it's my site, my
+  rules, my taste, you're welcome.
+
+  **Bloodjewel Calculator** is the
+  [Adventurer Belt spec builder](/artefacts/bloodjewel-calculator.gesslar.io)
+  for customizing its gems.
+
+  **ThreshTime** turns a real date and time into Threshold's in-game time.
+
+  Underneath, it's a small single-page shell and no framework. An app is a
+  folder. The shared bits are a couple of custom elements: a history panel
+  that keeps your last 20 results per app in your browser, so you can get back
+  to the thing you wrapped yesterday, and a select box that behaves itself.
+
+  I wrote it all in vanilla JavaScript, with native web components, and light
+  DOM, because I care about the environment.
+
+  It's pretty good.
+
+frustration: 15
+satisfaction: 90
+
+domains:
+  - MUD
+  - Mudlet
+
+tools:
+  - HTML
+  - CSS
+  - JavaScript
+  - toolkit
+  - wrapify
+  - uglier
+
+relatedArtefacts:
+  - toolkit
+  - wrapify
+  - uglier
+  - blackboard-themepack
+  - bloodjewel-calculator.gesslar.io
+  - mudpad.gesslar.io
+  - threshtime
+
+featured: false
+---
+
+### Fun fact
+
+Mudpad has been a thing since I used to program in Delphi back in, uh, well,
+not *that* long ago, surely. 👀
+
+MUDtools has existed for a very long time as a suite. It even had a time
+converter. A coin splitter, for when you're grouped with friends and you don't
+want to math.
+
+### Funner fact
+
+MUDloot had a box you could tick to withhold a percentage of the split. If
+they're going to make *me* pick everything up, sell all the stuff, do all the
+math, I'm keeping some of this. What are they gonna do? Do it all themself?
+Fine.

@@ -1,31 +1,74 @@
 ---
-title: sassy-but-gui
-year: 2024
+title: Sassy, but GUI
+year: 2026
 urls:
   - href: https://github.com/gesslar/sassy-but-gui
     icon: github
+  - href: https://open-vsx.org/extension/gesslar/sassy-but-gui
+    icon: extensions
+  - href: https://marketplace.visualstudio.com/items?itemName=gesslar.sassy-but-gui
+    icon: extensions
 
 description: >
-  Sassy but GUI.
+  Author VS Code themes inside VS Code, with a live panel showing exactly what
+  sassy is making of them.
 
 problem: >
+  [sassy](/artefacts/sassy) is a command-line tool, and theming is a
+  looking-at-it job. Change a colour, flip to the terminal, build, flip back,
+  squint. And when something comes out the wrong shade of pink, you get to work
+  out which variable, pointing at which other variable, run through which
+  `darken()`, did that to you. All of the answers exist! They're in a terminal.
+  I'm over here, in the editor, where the theme is.
+
+  While sassy is inarguably *the best theming tool available*, sometimes you
+  want some more direct feedback.
 
 outcome: >
-  A VS Code extension providing a graphical interface for the Sassy theme
-  generator. It integrates the Sassy library into VS Code as an extension,
-  offering visual tools for building and previewing themes. The extension
-  includes auto-build functionality, a dedicated sidebar panel, and context
-  menu integration for .sassy.yaml files, making theme development more
-  accessible to users who prefer visual workflows.
+  A VS Code extension that puts sassy in the same environment as the file
+  you're working on. Open a `.sassy.yaml`, open the panel, and watch it
+  rebuild your theme as you edit it, with every file it imports.
 
-frustration: 0
-satisfaction: 0
+  #### It provides the following (using sassy, duh)
 
-domains: []
+  **Diagnostics** is the lint, grouped by category, with links that jump to
+  the offending file and line. Workbench colours are checked against VS
+  Code's own schema through [vscode-theme-schema](/artefacts/vscode-theme-schema),
+  so unknown, deprecated and invalid properties get caught.
 
-tools: []
+  **Resolve** lets you pick any colour in the output and trace it step by
+  step, through variable references, palette lookups and colour expressions,
+  down to the final value, with a colour swatch at each stop. This is where you
+  find the mischievous colour goblin and flick it out.
 
-relatedArtefacts: []
+  **Proof** shows the fully composed YAML that sassy assembles from your theme
+  and its imports before it evaluates anything.
+
+  **Palette** is a colour swatch grid of every colour you've defined.
+
+  Auto-build writes the compiled theme to disk on every change, and tells you
+  when what's on disk has gone stale.
+
+frustration: 10
+satisfaction: 90
+
+domains:
+  - VS Code
+  - theming
+
+tools:
+  - JavaScript
+  - Node.js
+  - sassy
+  - toolkit
+  - vscode-theme-schema
+  - uglier
+
+relatedArtefacts:
+  - sassy
+  - toolkit
+  - vscode-theme-schema
+  - uglier
 
 featured: false
 ---

@@ -4,26 +4,51 @@ year: 2025
 urls:
   - href: https://github.com/gesslar/wikid
     icon: github
+  - href: https://www.npmjs.com/package/@gesslar/wikid
+    icon: simple-icons:npm
 
 description: >
-  MediaWiki authentication package with bot operations for Node.js.
+  An NPM package that allows communicating with MediaWiki servers. Handles
+  lots of operations, including authentication and sessions.
 
 problem: >
+  Talking to MediaWiki as a bot is a little dance. Ask for a login token. Log
+  in with it. Hang on to the cookies. Ask for a *different* token before
+  you're allowed to edit anything. Send that along with every write, forever.
+  None of it is hard, and all of it is standing between me and the one thing
+  I actually wanted to do, which was correct someone being wrong in the
+  internet. I wanted to invest in more of *that* time than in figuring out
+  my bot script every time.
 
 outcome: >
-  "@gesslar/wikid is a MediaWiki authentication library providing bot
-  authentication, automatic token management, cookie-based session handling,
-  and authenticated API calls. It supports both public and private wiki access
-  with clean error handling and is ESM-only for modern JavaScript usage."
+  A small NPM library that does the dance. Give it the wiki's URL and a bot
+  password, call `login()`, and then `get()` and `post()` are just calls to
+  the MediaWiki API with the session and the right token already attached.
+  Tokens are fetched once and cached, cookies carry across requests, and
+  there's a `private` switch for wikis that want you logged in before they'll
+  let you read anything.
 
-frustration: 0
-satisfaction: 0
+  It's what sits underneath [mediawiki-mcp](/artefacts/mediawiki-mcp), and what
+  [BeDoc](/artefacts/bedoc)'s wikitext example upload hook uses to push
+  generated docs up to a wiki. ESM only. Obviously.
 
-domains: []
+frustration: 25
+satisfaction: 90
 
-tools: []
+domains:
+  - Documentation
 
-relatedArtefacts: []
+tools:
+  - JavaScript
+  - Node.js
+  - toolkit
+  - uglier
+
+relatedArtefacts:
+  - mediawiki-mcp
+  - BeDoc
+  - toolkit
+  - uglier
 
 featured: false
 ---

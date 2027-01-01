@@ -1,31 +1,53 @@
 ---
 title: mupdate
-year: 2023
+year: 2024
 urls:
   - href: https://github.com/gesslar/mupdate
     icon: github
 
 description: >
-  Mupdate Auto-Updater Module for Mudlet.
+  An auto-updater for Mudlet packages. It checks for a new version of your
+  Mudlet package, downloads it, and installs it.
 
 problem: >
+  Mudlet packages don't update themselves. Well, they didn't when I wrote
+  this. You'd install one, the developer (me) fixes a bug, and you keep the
+  bug until you hear about the fix, find the download, and install it over the
+  top of the old one. That's a lot of neurons spent on something that should
+  just happen.
 
 outcome: >
-  An auto-update module for Mudlet packages that automates version checking,
-  downloading, and installation of package updates. Written in Lua, it adapts
-  earlier work from the MUDKIP project and provides semantic versioning
-  support for packages. The module integrates directly into Mudlet packages
-  and can be used standalone via a provided Updater.lua example for developers
-  implementing auto-update functionality.
+  A Lua module that lets a Mudlet package update itself. It compares the
+  installed version against a version file sitting beside the `.mpackage` on
+  the server (mine all use GitHub Releases), both in SemVer, and when there's
+  something newer it downloads and installs it.
 
-frustration: 0
-satisfaction: 0
+  It was essentially ripped off from the
+  [MUDKIP_Mud2](https://github.com/11BelowStudio/MUDKIP_Mud2) package by
+  11BelowStudio and refactored. That in turn was adapted from Zachary Hiland's
+  DSL PNP script on the Mudlet forums, with help from demonnic. Riding
+  shoulders all the way down.
 
-domains: []
+  My Mudlet release workflow in [Maint](/artefacts/maint) can inject it into a
+  package at build time, so my packages get an updater without each carrying
+  around a copy.
 
-tools: []
+  I still do this for all of the packages that my CI/CD puts on GitHub
+  Releases, but Mudlet now has their own `mpkg` package manager, and for the
+  ones I distribute to Mudlet's package repository, I don't use this.
 
-relatedArtefacts: []
+frustration: 35
+satisfaction: 85
+
+domains:
+  - MUD
+  - Mudlet
+
+tools:
+  - Lua
+
+relatedArtefacts:
+  - Maint
 
 featured: false
 ---

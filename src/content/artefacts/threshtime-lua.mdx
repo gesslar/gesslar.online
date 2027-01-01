@@ -1,27 +1,48 @@
 ---
 title: threshtime-lua
-year: 2024
+year: 2022
 urls:
   - href: https://github.com/gesslar/threshtime-lua
     icon: github
 
 description: >
-  Lua implementation for Threshold date/time conversion.
+  Threshold's in-game calendar as a single Lua file, for Mudlet and anything
+  else that speaks Lua.
 
 problem: >
+  I had the Threshold calendar worked out in JavaScript for [threshtime](/artefacts/threshtime).
+  Then I wanted the in-game date and time inside Mudlet, which speaks Lua, and
+  Mudlet was not going to learn JavaScript on my account.
+
+  *I will not add JavaScript support to Mudlet... I will not add JavaScript
+  support to Mudlet...*
 
 outcome: >
-  A Lua port of the Threshold date/time conversion utility, enabling time
-  conversion functionality within Lua-based game clients.
+  One Lua file and no dependencies. Give `ThreshTime.getTime()` a UNIX
+  timestamp, or nothing at all for the time right now, and you get back the
+  year, the month and its name, the day, hour and minute, the season, and how
+  far into it we are, the weekday out of a 12-day week, and the current
+  devotion patron.
+
+  It's all very technical.
+
+  All of the calendar's names and numbers reside in a cute little config table,
+  so you can change them. Changing them would mean rewriting time. For a fake
+  world. And people would get confused. But you *can*. It's what drives the
+  time display in [ThresholdUI](/artefacts/thresholdui).
 
 frustration: 0
-satisfaction: 0
+satisfaction: 100
 
-domains: []
+domains:
+  - MUD
+  - Mudlet
 
-tools: []
+tools:
+  - Lua
 
-relatedArtefacts: []
+relatedArtefacts:
+  - threshtime
 
 featured: false
 ---

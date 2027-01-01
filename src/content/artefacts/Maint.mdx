@@ -6,25 +6,85 @@ urls:
     icon: github
 
 description: >
-  Reusable GitHub Actions workflows for project maintenance.
+  My definitely-not-snake-oil reusable GitHub Actions workflows. A repo's
+  whole CI/CD becomes a few lines that point here.
 
 problem: >
+  I got really mad one day because Dependabot was bothering the crap out of me
+  whenever it wanted me to adjudicate its injection attacks. I mean, its
+  updates and fixes to my otherwise sparse ecosystem. So, I said, you know
+  what? No. I'm going to make a workflow in a new repository, tell it to, every
+  few hours, find all Dependabot merge requests and just go ahead and merge.
+  It's what I was doing all the time anyway. Email. Click. Merge. Ad. Nauseam.
+
+  And of course, I was accumulating a hell of a lot of workflow runs. Between
+  Dependabot and my, well, let's call it considerably slow pace of iterative
+  development, I had all these workflow runs from, like, forever. And why do I
+  want to keep them? I don't. It's e-waste! So, now I don't worry about it and
+  I just flush the old crap down the e-crapper.
+
+  And then...
+
+  Creating and maintaining workflows = bitch. And I have a lot of repos. Every
+  one of them wants linting, tests, a version bump, a tag, a release and a
+  publish, and for a while every one of them had its own copy-pasted YAML to
+  get there. Which meant that fixing one thing was fixing it fifty times, and
+  that no two repos were ever quite doing the same thing, no matter how sure
+  I was that they were.
 
 outcome: >
-  A repository of reusable GitHub Actions workflow templates covering common
-  maintenance tasks like Dependabot auto-commenting, quality checks, release
-  management (with Muddy injection and Mupdate), and workflow run cleanup. It
-  provides standardized CI/CD patterns that can be referenced across multiple
-  projects.
+  One repo holds the workflows and everything else calls them. A project's
+  `Quality.yaml` is a trigger and a single `uses:` line, and it inherits the
+  whole pipeline.
 
-frustration: 0
-satisfaction: 0
+  They don't care what you're running. I don't hard-code a linter, I run
+  `npm run lint`. I don't care what your test framework is, I call `npm test`.
+  Have those scripts and an `engines` entry in your package.json and
+  BOOMSHAKALAKA, you have workflows that just work and flow.
 
-domains: []
+  There are Quality workflows for Node.js, Go, Mudlet packages and VS Code
+  themes. Release workflows for npm packages, GitHub Actions, Go binaries,
+  VS Code extensions, Mudlet packages and documentation sites. And Publish
+  workflows that take a release onward to npm, to my own signed RPM, APT and
+  Flatpak repositories, and to winget.
 
-tools: []
+  Fifty-odd of my repos call into it, so fixing a pipeline is now one commit
+  in one place.
 
-relatedArtefacts: []
+  Fifty might be too generous. I demand a recount. Also, this particular
+  project is ever evolving as I discover new ways to stop having to do the
+  same thing more than once. 10/10 would Maint again.
+
+frustration: 45
+satisfaction: 100
+
+domains:
+  - Automation
+  - GitHub
+
+tools:
+  - GitHub
+
+relatedArtefacts:
+  - dependabot-auto-merge
+  - workflow-run-cleaner
 
 featured: false
 ---
+
+### Furthermore
+
+I write these so anybody can use them. They are abstract and don't necessarily
+need to be from my repos.
+
+If you have a need, go ahead and look at the documentation and see if you want
+to use them.
+
+Or steal them.
+
+0BSD, like taxation, is legalized robbery.
+
+### Furthermost
+
+I'm pretty sure nearly every thing on this site is manhandled in some way by
+something in Maint. Including this site.
