@@ -5,6 +5,7 @@ import StructuredData from "../../components/StructuredData.astro";
 import ScrollToTop from "../../components/ScrollToTop.astro";
 import BackLink from "../../components/BackLink.astro";
 import Gauge from "../../components/Gauge.astro";
+import LiveLinks from "../../components/LiveLinks.astro";
 import { Icon } from "astro-icon/components";
 import { getCollection, getEntry, render } from "astro:content";
 import {
@@ -148,7 +149,9 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
         <h2>Problem</h2>
         {frustration != null && <Gauge value={frustration} invert />}
       </div>
-      <div class="section-prose" set:html={renderProse(problem)} />
+      <LiveLinks>
+        <div class="section-prose" set:html={renderProse(problem)} />
+      </LiveLinks>
     </section>
 
     <!-- Outcome Section -->
@@ -157,7 +160,9 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
         <h2>Outcome</h2>
         {satisfaction != null && <Gauge value={satisfaction} />}
       </div>
-      <div class="section-prose" set:html={renderProse(outcome)} />
+      <LiveLinks>
+        <div class="section-prose" set:html={renderProse(outcome)} />
+      </LiveLinks>
     </section>
 
     <!-- Domains Section -->
@@ -200,7 +205,9 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     {
       Content && (
         <section class="case-study-content">
-          <Content />
+          <LiveLinks>
+            <Content />
+          </LiveLinks>
         </section>
       )
     }
